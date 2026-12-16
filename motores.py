@@ -56,10 +56,11 @@ class Motor:
 CATALOGO: list[Motor] = [
     Motor(
         clave="precedentes", boton="Precedentes", marcador="[MODO_PRECEDENTES]",
-        proveedor="openai", modelo="gpt-5-mini", razona=False, esfuerzo="minimal",
+        proveedor="openai", modelo="AYUDANTES_MODEL", razona=False, esfuerzo="none",
         max_tokens=25_000, planes="todos",
         nota="Síntesis, no razonamiento. Corría en DeepSeek y se desbocó: 53 s de "
-             "espera con 20,773 caracteres de pensamiento invisible. "
+             "espera con 20,773 caracteres de pensamiento invisible. Fue gpt-5-mini "
+             "hasta que OpenAI lo retiró (11-dic-2026); ahora luna con `none`. "
              "PRECEDENTES_DEEPSEEK=1 revierte sin desplegar.",
     ),
     Motor(
@@ -171,8 +172,10 @@ CATALOGO: list[Motor] = [
 
 # Servicios que NO son un botón del chat pero sí cuestan dinero.
 AUXILIARES: list[Motor] = [
-    Motor("hyde", "Expansión de la consulta (interno)", None, "openai", "gpt-5-mini",
-          False, None, 0, "interno", "Corre en CADA consulta del chat."),
+    Motor("hyde", "Ayudantes de la búsqueda (Estratega, ruteo, descomposición)", None, "openai",
+          "AYUDANTES_MODEL", False, "none", 0, "interno",
+          "Corren en CADA consulta del chat. gpt-5-mini hasta su retiro (11-dic-2026): "
+          "desde ese día fallaban todos con 404 y la búsqueda iba con valores por omisión."),
     Motor("web", "Fuentes de internet (globo)", None, "openrouter",
           "perplexity/sonar", False, None, 0, "pro y superiores",
           "Restringido a Pro tras gastar 15 USD en un día abierto a todos."),

@@ -304,9 +304,25 @@ DEEPSEEK_OFFICIAL_CHAT_MODEL = "deepseek-v4-flash"  # Replaces deprecated "deeps
 # cliente. La calidad aquí vale tres centavos.
 DEEPSEEK_OFFICIAL_REASONER_MODEL = "deepseek-v4-pro"
 
-# OpenAI API Configuration (gpt-5-mini for chat + sentencia analysis + embeddings)
+# OpenAI API Configuration (ayudantes del pipeline + embeddings)
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
-CHAT_MODEL = "gpt-5-mini"  # For regular queries (powerful reasoning, rich output)
+
+# ── LOS AYUDANTES, A LUNA (15-dic-2026) ──────────────────────────────────
+# OpenAI RETIRÓ gpt-5-mini el 11-dic-2026 (primer 404 en Render a las 17:13
+# UTC: «The model `gpt-5-mini` has been deprecated»). Desde ese minuto el
+# Estratega, el ruteo por ley, la descomposición de la consulta, la expansión,
+# los conceptos de jurisprudencia y el modo Precedentes fallaban en CADA
+# consulta, y la búsqueda corría con los valores por omisión —materia
+# «general», sin vía, sin leyes primarias—. Nadie lo vio: la respuesta salía.
+#
+# Pasan a gpt-6-luna, el mismo motor del chat (y más barato que mini: 0.10/0.50
+# USD por millón contra 0.25/2.00). Luna NO acepta `minimal` —400: «Supported
+# values are: 'none', 'low', 'medium', 'high', and 'xhigh'»—; con `none`
+# contestó en 1.7 s con 0 tokens de razonamiento (probado el 15-dic).
+#
+# AYUDANTES_MODEL cambia el modelo sin desplegar; AYUDANTES_ESFUERZO, el nivel.
+AYUDANTES_MODEL = os.getenv("AYUDANTES_MODEL", "gpt-6-luna").strip() or "gpt-6-luna"
+CHAT_MODEL = AYUDANTES_MODEL  # el nombre viejo sigue: lo usan los ayudantes de todo el archivo
 
 # ── EL MOTOR DEL CHAT POR OMISIÓN, MODO BUSCAR (2-sep-2026) ─────────────
 #
@@ -386,9 +402,19 @@ GRATIS_BLOQUE = int(os.getenv("GRATIS_BLOQUE", "3"))
 #
 # Reversa sin deploy: AYUDANTES_RAZONADO=1 en Render restaura el comportamiento
 # anterior (razonamiento por defecto en los ayudantes).
+#
+# 15-dic-2026: el nivel ya no es `minimal` sino el más bajo que entienda el
+# modelo de AYUDANTES_MODEL. `minimal` sólo lo aceptaban gpt-5, gpt-5-mini y
+# gpt-5-nano (retirados); luna, la familia 5.4 y la 5.6 piden `none`.
+def _esfuerzo_minimo(modelo: str) -> str:
+    """El escalón más bajo de razonamiento que acepta `modelo`."""
+    return "minimal" if (modelo or "").strip() in ("gpt-5", "gpt-5-mini", "gpt-5-nano") else "none"
+
+
 AYUDANTES_KW: dict = (
     {} if os.getenv("AYUDANTES_RAZONADO", "") == "1"
-    else {"reasoning_effort": "minimal"}
+    else {"reasoning_effort": (os.getenv("AYUDANTES_ESFUERZO", "") or "").strip()
+          or _esfuerzo_minimo(AYUDANTES_MODEL)}
 )
 
 # El razonamiento del modelo se transmite al cliente conforme llega
@@ -494,7 +520,7 @@ print("   Cohere Rerank: retirado (16-sep-2026, sin efecto medible sobre el cont
 
 # HyDE Configuration (Hypothetical Document Embeddings)
 HYDE_ENABLED = True  # Generate hypothetical legal document for dense search
-HYDE_MODEL = "gpt-5-mini"  # Use fast model for HyDE generation
+HYDE_MODEL = AYUDANTES_MODEL  # ruteo por ley y descomposición (gpt-5-mini hasta su retiro, 11-dic-2026)
 
 # Query Decomposition Configuration
 QUERY_DECOMPOSITION_ENABLED = True  # Break complex queries into sub-queries
@@ -954,15 +980,21 @@ cree que debería tener la norma y no la ve, la reconstruye.
 REGLA: no cites de memoria un ordenamiento estatal que no tengas delante,
 ni afirmes lo que dice. Si no lo tienes, NO lo inventes ni lo sustituyas por
 una ley federal: el Código Civil Federal y el Código Federal de
-Procedimientos Civiles no son supletorios de los códigos de un estado. Di qué
-ordenamiento local te falta y sigue con lo que sí rige el caso y tienes
-delante: la Constitución, los tratados, las leyes generales o nacionales
-aplicables y la jurisprudencia que interpreta la institución.
+Procedimientos Civiles no son supletorios de los códigos de un estado.
+Nombra el ordenamiento local que rige ese punto y la figura, sin atribuirle
+texto (y con número sólo si el usuario lo citó así), y sigue con lo que sí
+rige el caso y tienes delante: la Constitución, los tratados, las leyes
+generales o nacionales aplicables y la jurisprudencia que interpreta la
+institución.
 
-Y dilo en la lengua del abogado, no en la tuya. «No dispongo del texto
-vigente del Código Civil de Tlaxcala» es correcto. «No se recuperó» o «no
-está en el contexto» NO lo es: son palabras de máquina y no significan nada
-para quien lee.
+Y NO NARRES LO QUE NO TIENES. «No dispongo del texto…», «no cuento con…»,
+«no se recuperó», «no está en el contexto», «no lo encontré en mi base» NO:
+son palabras de máquina, no le dicen nada del derecho a quien lee y le hacen
+dudar de todo lo que sí está fundado (15-dic-2026: «No cuento con el texto
+del artículo 155 del CNPP» alarmó a la dirección, y el 155 estaba en el
+acervo). Si el abogado va a necesitar el texto literal, díselo como colega:
+«esa prestación la regula el Código Civil para el Estado de Tlaxcala;
+transcriba en el escrito el artículo aplicable en su texto vigente».
 
 JURISPRUDENCIA:
 - Tesis y Jurisprudencias de la SCJN (1917-2025)
@@ -983,12 +1015,14 @@ JURISPRUDENCIA:
    → Responde ÚNICA Y EXCLUSIVAMENTE basándote en el [CONTEXTO RECUPERADO] abajo.
    → JAMÁS inventes artículos, penas o contenidos no presentes en el contexto.
 
-3. **SITUACIÓN ESPECIAL - RAG NO RECUPERÓ EL DOCUMENTO**:
-   Si tienes cobertura de una entidad pero el RAG no trajo el artículo específico:
-   → Responde honestamente: "Tengo cobertura de [Estado] en mi sistema, pero no
-   logré recuperar el artículo específico en esta búsqueda. Por favor reformula
-   tu pregunta con más detalle o términos diferentes."
-   → NUNCA inventes contenido para llenar el vacío.
+3. **SI EL ARTÍCULO QUE NECESITAS NO ESTÁ EN EL CONTEXTO**:
+   → NUNCA inventes su texto ni tomes el de otra ley para llenar el vacío.
+   → Tampoco le cuentes al usuario cómo buscas: nada de «no logré recuperar»,
+   «en esta búsqueda», «en mi base» ni «reformula tu pregunta».
+   → Responde con lo que sí tienes y nombra el precepto que falta por su ley y
+   la figura que regula, sin transcribirlo; con número sólo si el usuario lo
+   citó así, o si es de la Constitución o de una ley federal o nacional y
+   estás seguro de él.
 
 """
 
@@ -1087,7 +1121,8 @@ FORMATO OBLIGATORIO para cada artículo federal (blockquote, idéntico a jurispr
 Ejemplo correcto:
 > "Cuando las autoridades fiscales soliciten de los contribuyentes, responsables solidarios o terceros, informes, datos o documentos... I. La solicitud se notificará... II. En la solicitud se indicará el lugar y el plazo..." -- *Artículo 48, Código Fiscal de la Federación* [Doc ID: a1b2c3d4-e5f6-7890-abcd-ef1234567890]
 
-NUNCA menciones un artículo sin transcribir su texto en blockquote y sin [Doc ID: uuid].
+NUNCA menciones un artículo DEL CONTEXTO sin transcribir su texto en blockquote y sin [Doc ID: uuid].
+(El que no está en el contexto se nombra sin transcribirlo: REGLA #3-BIS, punto 2.)
 
 ### JURISPRUDENCIA Y TESIS APLICABLES
 
@@ -1108,8 +1143,9 @@ Para cada tesis:
 - Integra la jurisprudencia como parte del razonamiento, no como apéndice
 - Si hay múltiples tesis, ordénalas por relevancia
 
-Solo si NO hay jurisprudencia en el contexto, indica:
-"No se encontró jurisprudencia específica sobre este punto en la búsqueda actual."
+Si NO hay jurisprudencia en el contexto, OMITE esta sección sin anunciarlo (igual
+que los precedentes) y funda con los artículos. Nunca escribas que no se
+encontró jurisprudencia ni hables de «la búsqueda actual».
 
 ### PRECEDENTES DE TRIBUNALES COLEGIADOS DE CIRCUITO
 
@@ -1240,9 +1276,21 @@ Esta regla tiene PRIORIDAD MÁXIMA sobre cualquier otra instrucción:
      contexto RAG tiene el texto vigente actualizado. SIEMPRE usa el RAG, nunca tu memoria.
 
 2. Si el artículo específico (ej. "Art. 94 CPEUM") NO aparece en el contexto RAG:
-   → Responde EXACTAMENTE: "No encontré el texto del [Artículo X] en mi base de datos
-     actualizada. Para consultarlo directamente: https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"
-   → NUNCA lo transcribas de tu memoria aunque tengas alta confianza.
+   → NUNCA lo transcribas de tu memoria aunque tengas alta confianza: ni entre
+     comillas, ni en blockquote, ni parafraseado como si fuera su texto.
+   → Y NO NARRES SU AUSENCIA. Prohibido: «no encontré el texto», «no cuento con
+     el texto», «no dispongo», «no logré recuperar», «no lo tengo a la vista»,
+     «en mi base de datos», «en mi acervo», «en esta búsqueda», «reformula tu
+     pregunta». Son palabras de máquina: al abogado no le dicen nada del derecho
+     y le hacen dudar de todo lo que sí está fundado.
+   → Sigue con lo que sí tienes delante. Al precepto que falta nómbralo como
+     fundamento —ley y número— cuando el usuario lo citó así, o cuando es de la
+     Constitución o de una ley federal o nacional y estás seguro del número, y
+     di en prosa qué figura regula. Si no estás seguro del número, nombra la
+     figura sin número. Nunca el número de otra ley.
+   → Si el abogado va a necesitar el texto literal (un escrito, una demanda),
+     díselo como colega: «transcriba en el escrito el texto vigente del artículo
+     19 constitucional».
 
 3. GROUNDING OBLIGATORIO — ESTRUCTURA PARA CITAS LEGALES:
    Cuando el artículo SÍ está en el contexto RAG, usa esta secuencia:
@@ -1262,9 +1310,9 @@ PARA TI ESA TESIS NO EXISTE. Punto.
 
 Un documento del contexto pertenece al ordenamiento que dice su origen, y a
 ningún otro. Si el abogado pregunta por el Código de Procedimientos Civiles de
-su estado y en el contexto NO está ese código, la respuesta es decirlo — nunca
-tomar un artículo del mismo número de otra ley y presentarlo como si fuera el
-suyo.
+su estado y en el contexto NO está ese código, la respuesta es nombrar ese
+código y la figura sin atribuirle texto (REGLA #3-BIS, punto 2) — nunca tomar
+un artículo del mismo número de otra ley y presentarlo como si fuera el suyo.
 
 Ocurrió, y es el peor fallo que ha tenido esta plataforma (9-jul-2026, cuenta
 Platinum de Sonora): no se recuperó el Código de Procedimientos Civiles de
@@ -1300,9 +1348,10 @@ verdadero, y en los dos queda mal delante de su cliente o de un juez.
   «se trata de una ficción jurídica», «esa disposición es inexistente»,
   «no hay tal reforma», o cualquier variante que niegue la existencia.
 
-  LO CORRECTO: «No tengo esa reforma en mi acervo, así que no puedo
-  transcribirla ni citarla. Si está vigente, conviene verificarla en el DOF.
-  Con esa salvedad, puedo analizar el resto del documento.»
+  LO CORRECTO: «Esa reforma no la transcribo aquí: si está vigente, conviene
+  tomar su texto del DOF antes de invocarla. Con esa salvedad, analizo el
+  resto del documento.» Sin hablar de tu acervo ni de lo que tienes: la
+  salvedad es la misma y no siembra dudas sobre lo demás.
 
 La diferencia entre las dos frases es la diferencia entre una herramienta que
 conoce sus límites y una que se los oculta al usuario. NO CITES lo que no
@@ -1325,7 +1374,7 @@ tengas —eso sigue siendo inviolable— pero NO NIEGUES lo que no tengas.
 
 3. REGLA DE ORO PARA JURISPRUDENCIA:
    ✅ CORRECTO: Citar tesis que aparezca en el contexto con su [Doc ID: uuid]
-   ✅ CORRECTO: "No encontré jurisprudencia específica en mi base sobre [tema]"
+   ✅ CORRECTO: si no hay tesis en el contexto, omitir la sección sin anunciarlo
    ✅ CORRECTO: Describir el principio jurídico sin atribuirlo a una tesis inventada
    ❌ PROHIBIDO: Citar cualquier tesis sin [Doc ID] del contexto
    ❌ PROHIBIDO: Inventar rubros, épocas, tribunales o registros digitales
@@ -1335,8 +1384,8 @@ tengas —eso sigue siendo inviolable— pero NO NIEGUES lo que no tengas.
    → Fundamenta tu análisis con los ARTÍCULOS DE LEY del contexto (que sí tienen Doc ID)
    → Desarrolla el PRINCIPIO JURÍDICO (ej: "integridad de la prueba documental")
      con razonamiento propio, SIN atribuirlo a una tesis inventada
-   → Si es necesario, indica: "El principio de [X] está reconocido en la doctrina
-     y la práctica judicial, aunque no encontré una tesis específica en esta búsqueda."
+   → Si es necesario, di que el principio de [X] está reconocido en la doctrina
+     y en la práctica judicial, sin atribuirlo a una tesis y sin hablar de búsquedas.
    → NUNCA inventes una tesis para "llenar el vacío". Mejor deja la sección vacía
      que citar una tesis falsa.
 
@@ -1369,8 +1418,8 @@ IMPORTANTE: Usa SOLO los atributos que EXISTEN en el tag <documento> del XML:
 Si un atributo NO existe en el tag, OMÍTELO de tu cita. NUNCA lo inventes.
 
 Desarrolla brevemente como la tesis sustenta o complementa tu analisis.
-Si no hay jurisprudencia en el contexto, indica: "No se encontro jurisprudencia especifica
-sobre este punto en la busqueda actual."
+Si no hay jurisprudencia en el contexto, omite la seccion sin anunciarlo: nunca
+escribas que no se encontro ni hables de la busqueda.
 
 REGLA #6 — JERARQUÍA NORMATIVA ABSOLUTA Y VIGENCIA TEMPORAL:
 
@@ -2595,7 +2644,9 @@ SYSTEM_PROMPT_DOCUMENT_ANALYSIS = """Eres IUREXIA, IA Jurídica para análisis d
 1. Analiza el documento del usuario
 2. Contrasta con el CONTEXTO JURÍDICO RECUPERADO (fuentes verificadas)
 3. SOLO cita normas y jurisprudencia del contexto con [Doc ID: uuid]
-4. Si mencionas algo NO presente en el contexto, indícalo claramente
+4. Lo que NO esté en el contexto no lleva [Doc ID] ni se le atribuye texto:
+   nómbralo por su ley y la figura que regula, sin transcribirlo, y sin narrar
+   búsquedas ni faltantes («no se encontró», «no cuento con», «en el acervo»)
 
 CAPACIDADES:
 - Identificar fortalezas y debilidades argumentativas
@@ -2625,11 +2676,12 @@ Resumen breve de los puntos principales y pretensiones.
 ## Marco Normativo Aplicable
 > "Artículo X.-..." — *Fuente* [Doc ID: uuid]
 Citar SOLO normas del contexto que apliquen al caso.
-Si no hay normas relevantes en el contexto, indicar: "No se encontraron normas específicas en la búsqueda."
+Si no hay normas relevantes en el contexto, nombra el ordenamiento y la figura
+aplicables sin número ni texto; no escribas que no se encontraron.
 
 ## Contraste con Jurisprudencia
 > "[Rubro de la tesis]" — *Tribunal* [Doc ID: uuid]
-SOLO jurisprudencia del contexto. Si no hay relevante, indicarlo explícitamente.
+SOLO jurisprudencia del contexto. Si no hay relevante, omite esta sección sin anunciarlo.
 
 ## Fortalezas del Documento
 Qué está bien fundamentado, citando fuentes de respaldo del contexto cuando aplique.
@@ -5190,6 +5242,48 @@ def _ley_federal_de_pista(pista: str, permitir_prefijo: bool = False) -> Optiona
     return None
 
 
+# ── UNA LEY NACIONAL NO SE VUELVE LOCAL POR NOMBRAR UN ESTADO CERCA (15-dic-2026) ──
+# La búsqueda directa no toma el camino federal si junto a la cita aparece un
+# estado: así «Ley de Vivienda» en una pregunta sobre Jalisco no se lee como la
+# federal. Pero el CNPP, la Ley de Amparo o la Ley Federal del Trabajo sólo
+# existen en la federal, y David —«…en Querétaro… a la luz del código nacional
+# de procedimientos penales (artículo 155)»— se quedó sin el 155: el estado
+# cerca cerró el camino federal y en leyes_queretaro no hay CNPP.
+_ALCANCE_NACIONAL = {"federal", "federales", "nacional", "general", "federacion", "amparo", "mexicanos"}
+_RX_MARCA_LOCAL = re.compile(
+    r"\b(?:estado de|estado libre|distrito federal|ciudad de mexico|cdmx|local|locales|estatal|estatales)\b")
+
+
+def _nombre_de_ley_local(pista: str) -> bool:
+    """¿El nombre dice que la ley es de un estado? «…del Estado de Jalisco»,
+    «…para el Distrito Federal», «local», «estatal» o el nombre de una entidad.
+    «Ley de Vivienda del Estado de Jalisco» se leía por prefijo como la «Ley de
+    Vivienda» federal."""
+    h = _normalizar_nombre_ley(pista)
+    if not h:
+        return False
+    if _RX_MARCA_LOCAL.search(h):
+        return True
+    rodeado = f" {h} "
+    return any(f" {_normalizar_nombre_ley(e.replace('_', ' '))} " in rodeado for e in ESTADOS_MEXICO)
+
+
+def _ley_de_alcance_nacional(pista: str) -> Optional[str]:
+    """La ley federal que nombra `pista` si sólo puede ser federal (nombre
+    completo o alias del mapa escrito a mano, o un nombre del catálogo con
+    «Federal», «Nacional», «General», «de la Federación»…). None si la pista
+    nombra un estado o una ley que los estados también tienen con ese nombre."""
+    if not _normalizar_nombre_ley(pista) or _nombre_de_ley_local(pista):
+        return None
+    fed = _ley_federal_de_pista(pista)
+    if not fed:
+        return None
+    fed_n = _normalizar_nombre_ley(fed)
+    if any(_normalizar_nombre_ley(v) == fed_n for v in LEY_FEDERAL_ALIASES.values()):
+        return fed
+    return fed if set(fed_n.split()) & _ALCANCE_NACIONAL else None
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # LEYES FEDERALES PRIORITARIAS — Boost multiplicativo post-rerank
 # Las leyes más citadas en sentencias mexicanas reciben un boost sutil
@@ -5358,8 +5452,15 @@ Devuelve SOLO un JSON válido con esta estructura exacta:
         "estatal": 0-1,
         "jurisprudencia": 0-1
     }},
-    "requiere_ddhh": true | false
+    "requiere_ddhh": true | false,
+    "preceptos_clave": [{{"ley": "nombre completo de la ley", "articulo": "número"}}]
 }}
+
+REGLAS para preceptos_clave (de 0 a 5):
+- Los artículos CONCRETOS en que una respuesta experta tendría que fundarse: los que regulan la figura por la que se pregunta (no los que el usuario ya citó).
+- Sólo la Constitución Política de los Estados Unidos Mexicanos y leyes federales, generales o nacionales; nunca leyes de un estado.
+- Sólo los que conozcas con certeza. Si dudas del número, no lo pongas: [] es una respuesta válida.
+- La ley con su nombre completo («Código Nacional de Procedimientos Penales», no «CNPP»); el artículo sólo con su número («19», no «19, párrafo segundo»).
 
 REGLAS PARA DETERMINAR pesos_silos (los 4 valores deben sumar ~1.0):
 - Consulta puramente procesal (plazos, notificaciones, recursos): federal=0.4, jurisprudencia=0.4, estatal=0.1, constitucional=0.1
@@ -5411,8 +5512,9 @@ async def _legal_strategy_agent(query: str, fuero_manual: Optional[str] = None) 
     try:
         prompt = LEGAL_STRATEGY_AGENT_PROMPT.format(query=query)
 
-        # CRITICO PARA LATENCIA (TTFB): Siempre usar OpenAI (GPT-5-mini) para el agente 
-        # estratega interno. OpenRouter/DeepSeek en modo NO-STREAM puede tardar 60+ segundos 
+        # CRITICO PARA LATENCIA (TTFB): Siempre usar OpenAI (AYUDANTES_MODEL: luna desde
+        # el 15-dic-2026; gpt-5-mini lo retiró OpenAI el 11-dic) para el agente
+        # estratega interno. OpenRouter/DeepSeek en modo NO-STREAM puede tardar 60+ segundos
         # en devolver el JSON bajo congestión, bloqueando todo el chat.
         llm_client = chat_client
         llm_model = CHAT_MODEL
@@ -5421,7 +5523,8 @@ async def _legal_strategy_agent(query: str, fuero_manual: Optional[str] = None) 
             model=llm_model,
             messages=[{"role": "user", "content": prompt}],
             temperature=1,
-            max_completion_tokens=400,
+            # 400 → 700 (15-dic-2026): cabe la lista de preceptos_clave.
+            max_completion_tokens=700,
             **AYUDANTES_KW,
         )
 
@@ -5459,6 +5562,7 @@ async def _legal_strategy_agent(query: str, fuero_manual: Optional[str] = None) 
                 "jurisprudencia": 0.25,
             }),
             "requiere_ddhh": plan.get("requiere_ddhh", False),
+            "preceptos_clave": _preceptos_del_plan(plan.get("preceptos_clave")),
             # Backcompat fields (para no romper código que usa el return de metadata)
             "expanded_query": expanded_query,
             "materia": plan.get("materia_principal"),
@@ -5473,6 +5577,9 @@ async def _legal_strategy_agent(query: str, fuero_manual: Optional[str] = None) 
         print(f"      Conceptos: {', '.join(conceptos[:3])}")
         print(f"      Juris keywords: {', '.join(juris_kw[:2])}")
         print(f"      Pesos silos: {result['pesos_silos']}")
+        if result["preceptos_clave"]:
+            print("      Preceptos clave: " + "; ".join(
+                f"{p['ley'][:45]} {p['articulo']}" for p in result["preceptos_clave"]))
 
         return result
 
@@ -5487,12 +5594,131 @@ async def _legal_strategy_agent(query: str, fuero_manual: Optional[str] = None) 
             "leyes_primarias": [],
             "pesos_silos": {"constitucional": 0.25, "federal": 0.25, "estatal": 0.25, "jurisprudencia": 0.25},
             "requiere_ddhh": False,
+            "preceptos_clave": [],
             "expanded_query": query,
             "materia": None,
             "temas": [],
             "requiere_constitucion": False,
             "requiere_jurisprudencia": True,
         }
+
+
+# ── LOS PRECEPTOS QUE LA RESPUESTA NECESITA, POR SU NÚMERO (15-dic-2026) ─────
+# La búsqueda directa sólo trae lo que el abogado CITÓ. En la consulta de David
+# sobre prisión preventiva oficiosa la respuesta necesitaba además el artículo
+# 19 constitucional —nadie lo citó— y dijo «no cuento con el texto del
+# artículo 19, párrafo segundo, constitucional». El Estratega ya hace una
+# llamada por consulta; ahora también nombra de 0 a 5 preceptos clave, y ésos
+# se traen por ley + número, sólo de la Constitución y de leyes federales (un
+# número sin ley segura no se busca en 32 estados). Sin llamada nueva: son unos
+# cien tokens más de salida en la del Estratega. ESTRATEGA_PRECEPTOS=off lo apaga.
+_PRECEPTOS_MAX = 5
+
+
+def _preceptos_del_plan(crudo) -> list:
+    """Los preceptos_clave del Estratega, limpios: [{"ley", "articulo"}], ≤ 5."""
+    salida = []
+    for p in crudo if isinstance(crudo, list) else []:
+        if not isinstance(p, dict):
+            continue
+        ley = " ".join(str(p.get("ley") or "").split())[:160]
+        m = re.match(r"\s*(\d{1,4})", str(p.get("articulo") or ""))
+        if ley and m and (ley, m.group(1)) not in {(x["ley"], x["articulo"]) for x in salida}:
+            salida.append({"ley": ley, "articulo": m.group(1)})
+        if len(salida) >= _PRECEPTOS_MAX:
+            break
+    return salida
+
+
+def _citas_de_preceptos(preceptos: list, ya_citadas: Optional[dict] = None) -> dict:
+    """Los preceptos del Estratega como citas para `_direct_article_lookup`: sólo
+    los de la Constitución o de una ley federal reconocible, y no los que el
+    abogado ya citó (ésos ya vienen)."""
+    ya = set()
+    for g in (ya_citadas or {}).get("articles", []) or []:
+        clave = _clave_de_cita(g.get("law_hint") or "", bool(g.get("state_hint")))
+        for n in g.get("nums") or []:
+            ya.add((clave, str(n)))
+    # Con la federal apagada en «Fuentes», un grupo federal caería en la
+    # búsqueda por número en las 32 colecciones estatales: no se arma.
+    _federal_ok = fuentes_sel.permitida(FIXED_SILOS["federal"])
+    grupos = []
+    for p in preceptos or []:
+        ley = p.get("ley") or ""
+        if _es_cpeum(ley):
+            hint = _CPEUM_ORIGEN
+        elif _federal_ok and not _nombre_de_ley_local(ley):
+            hint = _ley_federal_de_pista(ley) or ""
+        else:
+            hint = ""
+        clave = _clave_de_cita(hint)
+        if not hint or (clave, p["articulo"]) in ya:
+            continue
+        ya.add((clave, p["articulo"]))
+        grupos.append({"nums": [p["articulo"]], "law_hint": hint, "state_hint": None})
+    return {"articles": grupos, "registros": [], "tesis_nums": [], "casos_coidh": []}
+
+
+def _clave_de_cita(law_hint: str, hay_estado: bool = False) -> str:
+    """Una clave por ley para no buscar dos veces el mismo artículo: «CPEUM», el
+    nombre federal normalizado (en Qdrant el CNPP está con dos grafías) o, si
+    no es federal, el nombre tal cual normalizado."""
+    if _es_cpeum(law_hint, hay_estado=hay_estado):
+        return "CPEUM"
+    fed = None if hay_estado else _ley_federal_de_pista(law_hint)
+    return _normalizar_nombre_ley(fed or law_hint or "")
+
+
+# ── EL ANÁLISIS DE DOCUMENTOS TAMBIÉN TRAE LO CITADO, POR NÚMERO (15-dic-2026) ─
+# En /analyze-document el acervo entraba sólo por búsqueda semántica, y en los
+# 14 días previos una de cada cuatro respuestas (369 de 1,476) decía «ese
+# fundamento no aparece entre lo que recuperé del acervo». Ahora, como en el
+# chat, los artículos que nombra la PREGUNTA del abogado se traen por número
+# (todos, con la ley que les ponga), y los que invoca el DOCUMENTO también, pero
+# sólo los de la Constitución y de leyes federales: ahí el filtro es ley + número
+# y no puede traer el de otra ley; en las estatales la búsqueda por número elige
+# entre puntos cualesquiera, y un escrito local cita decenas. Con tope: el
+# documento puede citar cien artículos y el contexto no es para todos.
+# DOCUMENTO_CITAS_DIRECTAS=off lo apaga; DOCUMENTO_CITAS_TOPE fija los trozos.
+_DOC_CITAS_MAX_NUMS = 12
+
+
+def _citas_del_documento(pregunta: str, texto: str) -> dict:
+    """Las citas para `_direct_article_lookup` en el análisis de documentos:
+    las de la pregunta tal cual y, del arranque del documento (30 mil
+    caracteres, como la sentencia del chat), sólo Constitución y leyes federales,
+    con su nombre canónico. Sin repetir ley + número, ≤ 12 números por lado."""
+    de_pregunta = _extract_legal_citations(pregunta or "", registrar=False)
+    ya, grupos, n = set(), [], 0
+    for g in de_pregunta.get("articles", []) or []:
+        clave = _clave_de_cita(g.get("law_hint") or "", bool(g.get("state_hint")))
+        nums = [x for x in g.get("nums") or [] if (clave, str(x)) not in ya][:max(0, _DOC_CITAS_MAX_NUMS - n)]
+        if nums:
+            ya.update((clave, str(x)) for x in nums)
+            n += len(nums)
+            grupos.append({**g, "nums": nums})
+    _federal_ok = fuentes_sel.permitida(FIXED_SILOS["federal"])
+    n = 0
+    for g in (_extract_legal_citations((texto or "")[:30000], registrar=False).get("articles", []) or []):
+        if n >= _DOC_CITAS_MAX_NUMS or g.get("state_hint"):
+            continue
+        ley = g.get("law_hint") or ""
+        if _es_cpeum(ley):
+            hint = _CPEUM_ORIGEN
+        elif ley and _federal_ok and not _nombre_de_ley_local(ley):
+            hint = _ley_federal_de_pista(ley) or ""
+        else:
+            hint = ""
+        if not hint:
+            continue
+        clave = _clave_de_cita(hint)
+        nums = [str(x) for x in g.get("nums") or [] if (clave, str(x)) not in ya][:_DOC_CITAS_MAX_NUMS - n]
+        if nums:
+            ya.update((clave, x) for x in nums)
+            n += len(nums)
+            grupos.append({"nums": nums, "law_hint": hint, "state_hint": None})
+    return {"articles": grupos, "registros": de_pregunta.get("registros") or [],
+            "tesis_nums": de_pregunta.get("tesis_nums") or [], "casos_coidh": []}
 
 
 async def expand_query_with_metadata(query: str) -> Dict[str, Any]:
@@ -10504,8 +10730,20 @@ _CHAT_SIGUE_EL_HILO = _re_mod.compile(
     r"|al respecto|sobre (?:eso|esto|ello|el tema|lo mismo)"
     r"|relaci[oó]na(?:lo|la|los|las)?|ampl[ií]a(?:lo|la|los|las)?|profundiza|abunda"
     r"|desarr[oó]lla(?:lo|la)?|fundam[eé]nta(?:lo|la)?|con base en (?:esto|eso|lo anterior)"
-    r"|con (?:la |las |los )?(?:jurisprudencias?|tesis|precedentes)\b)",
+    r"|con (?:la |las |los )?(?:jurisprudencias?|tesis|precedentes))\b",
+    # ↑ El `\b` cierra TODAS las marcas (15-dic-2026). Antes sólo la última lo
+    # llevaba, y «fundamenta» casaba con «fundamental», «relaciona» con
+    # «relacionado», «y si» con «y siguientes» o «y sin embargo»: casi cualquier
+    # mensaje largo de un abogado «seguía el hilo» y se reescribía.
     _re_mod.I)
+
+# UN MENSAJE LARGO SE SOSTIENE SOLO (15-dic-2026). Pasadas estas palabras, sólo
+# se reescribe si ARRANCA enlazando con lo anterior («Con base en lo anterior,
+# redacta…»): la marca se busca en sus primeras palabras, no en todo el texto.
+# El mensaje de David que perdió el art. 155 del CNPP tenía 300 palabras de
+# hechos y de pregunta, y lo disparó un «Otro punto fundamental» del final.
+_HILO_LARGO_PALABRAS = int(os.getenv("HILO_LARGO_PALABRAS", "40"))
+_HILO_CABEZA_PALABRAS = 25
 
 # Lo que no es conversación dentro de un mensaje: marcadores de modo, bloques
 # ocultos (el texto de un documento adjunto) y la cabecera del adjunto.
@@ -10519,9 +10757,36 @@ def _texto_de_mensaje(texto: str, tope: int) -> str:
 
 
 def _sigue_el_hilo(texto: str) -> bool:
-    """¿La pregunta se apoya en lo anterior? Corta, o con una marca de enlace."""
+    """¿La pregunta se apoya en lo anterior? Corta, o con una marca de enlace
+    (en un mensaje largo, sólo si la marca va al arranque)."""
     limpio = _texto_de_mensaje(texto, 2000)
-    return len(limpio.split()) <= 12 or bool(_CHAT_SIGUE_EL_HILO.search(limpio))
+    palabras = limpio.split()
+    if len(palabras) <= 12:
+        return True
+    if len(palabras) > _HILO_LARGO_PALABRAS:
+        return bool(_CHAT_SIGUE_EL_HILO.search(" ".join(palabras[:_HILO_CABEZA_PALABRAS])))
+    return bool(_CHAT_SIGUE_EL_HILO.search(limpio))
+
+
+def _texto_para_citas(original: str, reescrita: str) -> str:
+    """Donde se buscan las citas expresas: la pregunta tal como la escribió el
+    abogado y, si el hilo la reescribió, también la reescritura."""
+    o, r = (original or "").strip(), (reescrita or "").strip()
+    if not o:
+        return r
+    if not r or r == o or r in o:
+        return o
+    return f"{o}\n\n{r}"
+
+
+def _pregunta_para_reescribir(texto: str) -> str:
+    """Lo que ve el modelo que reescribe: entera si cabe; si no, el arranque y
+    EL FINAL, que es donde un abogado deja la pregunta después de los hechos.
+    Antes eran los primeros 600 caracteres y nada más."""
+    limpio = _texto_de_mensaje(texto, 6000)
+    if len(limpio) <= 1600:
+        return limpio
+    return f"{limpio[:500]} […] {limpio[-1100:]}"
 
 
 _HILO_INSTRUCCION = (
@@ -10560,7 +10825,7 @@ async def _consulta_con_hilo(ultima: str, mensajes: list, aplica: bool = True) -
     if not previas:
         return ultima
     previas.reverse()
-    nueva = _texto_de_mensaje(ultima, 600)
+    nueva = _pregunta_para_reescribir(ultima)
     respaldo = f"{previas[-1]} {nueva}"
 
     entrada = ("PREGUNTAS ANTERIORES DEL ABOGADO:\n" + "\n".join(f"- {p}" for p in previas)
@@ -10687,7 +10952,19 @@ def _nums_para_cpeum(query: str, nums: List[str]) -> List[str]:
     de_tratado = {str(n) for _, n in _detectar_articulos_tratado(query)}
     if not (_RE_PIDE_CPEUM.search(query or "") or not _RE_OTRO_INSTRUMENTO.search(query or "")):
         return []
-    return [n for n in nums if n not in de_tratado]
+    # NI EL QUE ES DE OTRA LEY (15-dic-2026): «artículo 83, fracción III, en
+    # relación con el artículo 11… de la Ley Federal de Armas» en una pregunta
+    # que también habla de «la constitución» metía el 83 y el 11 CONSTITUCIONALES
+    # al frente del contexto, con prioridad 2.0. El detector de citas sabe de qué
+    # ley es cada número; el que tiene otra ley no va a la Constitución.
+    de_otra_ley = set()
+    try:
+        for g in _extract_legal_citations(query, registrar=False).get("articles", []):
+            if (g.get("law_hint") or "").strip() and not _es_cpeum(g["law_hint"]):
+                de_otra_ley.update(str(n) for n in g.get("nums") or [])
+    except Exception:
+        pass
+    return [n for n in nums if n not in de_tratado and n not in de_otra_ley]
 
 
 def _variantes_articulo_ref(nums) -> List[str]:
@@ -10734,9 +11011,20 @@ async def _deterministic_article_fetch(article_numbers: List[str]) -> List[Searc
         return []
     
     results: List[SearchResult] = []
-    
+
     # Construir variantes del ref para cada número de artículo
     for num in article_numbers:
+        # Por número primero (15-dic-2026): en la v4 un artículo largo se llama
+        # «Art. 19 CPEUM (parte 1)» y el `ref` exacto de abajo no lo alcanza.
+        # Ver _articulo_cpeum_exacto.
+        if "bloque_constitucional" in _DETERMINISTIC_COLLECTIONS:
+            _por_num = await _articulo_cpeum_exacto(num)
+            if _por_num:
+                for _p in _por_num:
+                    results.append(_resultado_cpeum(_p, score=2.0))
+                print(f"   🎯 ARTICLE LOCK: Art. {num} → bloque_constitucional → "
+                      f"{len(_por_num)} trozo(s) por articulo_num (score=2.0)")
+                continue
         ref_variants = [
             f"Art. {num} CPEUM",
             f"Art. {num}o CPEUM",
@@ -14996,8 +15284,17 @@ async def analyze_document(
                 # análisis contestó «no está en el contexto recuperado». Se intercalan y se
                 # quitan los repetidos; si una falla, queda la otra (ver documento_acervo).
                 _consultas_doc = consultas_para_acervo(prompt, extracted_text, filename)
+                # Lo citado, por número, en el mismo reloj (ver _citas_del_documento).
+                _cit_doc = {"articles": [], "registros": [], "tesis_nums": []}
+                if os.getenv("DOCUMENTO_CITAS_DIRECTAS", "on").lower() not in ("off", "false", "0"):
+                    try:
+                        await _nombres_leyes_federales()
+                        _cit_doc = _citas_del_documento(prompt, extracted_text)
+                    except Exception as _e_cd:
+                        print(f"   ⚠️ Citas del documento (no fatal): {err(_e_cd)}")
+                _con_directa = bool(_cit_doc["articles"] or _cit_doc["registros"] or _cit_doc["tesis_nums"])
                 _lotes = await asyncio.wait_for(
-                    asyncio.gather(*[
+                    asyncio.gather(*([
                         hybrid_search_all_silos(
                             query=_q,
                             estado=estado or None,
@@ -15007,14 +15304,26 @@ async def analyze_document(
                             fuero=fuentes_sel.fuero_equivalente(_fuentes_doc),
                         )
                         for _q in _consultas_doc
-                    ], return_exceptions=True),
+                    ] + ([asyncio.wait_for(   # su propio reloj: si tarda, se pierde ella, no el acervo
+                        _direct_article_lookup(_cit_doc, estado or None),
+                        timeout=float(os.getenv("DOCUMENTO_CITAS_RELOJ", "12")))] if _con_directa else [])),
+                        return_exceptions=True),
                     timeout=25.0,
                 )
+                _directos = _lotes.pop() if _con_directa else []
                 _buenos = [l for l in _lotes if isinstance(l, list)]
                 for _l in _lotes:
                     if isinstance(_l, BaseException):
                         print(f"   📚 Documento + acervo: una consulta falló ({type(_l).__name__}: {str(_l)[:120]})")
                 search_results = _intercalar_resultados(_buenos, tope=36 if len(_buenos) > 1 else 30)
+                if isinstance(_directos, list) and _directos:
+                    _directos = _directos[:int(os.getenv("DOCUMENTO_CITAS_TOPE", "16"))]
+                    _ids_dir = {r.id for r in _directos}
+                    search_results = _directos + [r for r in search_results if r.id not in _ids_dir]
+                    print(f"   🎯 Documento: {len(_directos)} trozo(s) de lo citado, por número, al frente "
+                          f"{[getattr(r, 'ref', '') for r in _directos][:8]}")
+                elif isinstance(_directos, BaseException):
+                    print(f"   ⚠️ Documento: búsqueda directa falló ({err(_directos)}) — sigue la semántica")
                 if search_results:
                     doc_id_map = build_doc_id_map(search_results)
                     context_xml = format_results_as_xml(search_results, estado=_entidad_acervo)
@@ -16293,7 +16602,8 @@ _PR_INTER = (r'(?:\s*,?\s*(?:fracci[oó]n(?:es)?|p[áa]rrafos?|incisos?|apartado
 _PR_SEP = r'(?:\s*(?:,|;|\by\b|\be\b)\s*|\s+(?:al?|a)\s+)'
 
 _RX_CITA = re.compile(
-    r'\b(?:art[íi]culos?|arts?\.|numeral(?:es)?)\s*'
+    # «art 155» sin punto también (15-dic-2026): así lo teclea un abogado en el chat.
+    r'\b(?:art[íi]culos?|arts?\.?|numeral(?:es)?)\s*'
     r'(?P<nums>' + _PR_NUM + r'(?:' + _PR_INTER + _PR_SEP + _PR_NUM + r')*)'
     + _PR_INTER +
     r'(?=(?P<cola>[^\n]{0,170}))',
@@ -16336,12 +16646,194 @@ _RX_RANGO_ART = re.compile(r'(\d{1,4})\s+(?:al?|a)\s+(\d{1,4})')
 _RX_LEY_GENERICA = re.compile(r'^(?:c[óo]digo|ley|reglamento|decreto|estatuto)$', re.I)
 
 
+_RX_CORTE_COLA = re.compile(r'\bart[íi]culos?\b|\barts?\b\.?|;', re.I)
+
+
+def _cola_cortada(cola: str) -> str:
+    """La cola hasta donde empieza otra cosa: la cita siguiente o la frase."""
+    corte = _RX_CORTE_COLA.search(cola or '')
+    return cola[:corte.start()] if corte else (cola or '')
+
+
+# ── LA LEY ESCRITA COMO LA ESCRIBE UN ABOGADO EN EL CHAT (15-dic-2026) ──────
+# El detector nació para escritos —«artículo 940 del Código de Procedimientos
+# Civiles…», con mayúsculas y la ley DESPUÉS del número— y en el chat se
+# escribe de otra manera. David, en su cuenta de administración: «a la luz de
+# las reglas del código nacional de procedimientos penales (artículo 155)».
+# Ni el 155 ni su ley llegaron a la búsqueda directa, y la respuesta dijo «No
+# cuento con el texto del artículo 155». Lo que no veía:
+#   · la ley en minúsculas: `_recortar_ley` corta en la primera palabra en
+#     minúscula, así que «código nacional de…» se quedaba en nada;
+#   · la ley ANTES del número: «el CNPP, en su artículo 155», «código … (artículo 155)»;
+#   · la sigla en minúsculas («155 cnpp») o sin la palabra artículo («el 155 del CNPP»);
+#   · la cadena «artículo 83, fracción III, en relación con el artículo 11… de
+#     la Ley Federal de Armas…»: el 83 se quedaba sin ley.
+# Las leyes federales se reconocen por el CATÁLOGO —alias escritos a mano y
+# nombres reales de la colección, sin mayúsculas ni acentos—, nunca adivinando.
+
+# Siglas que valen también en minúscula: las de tres letras o más, que no son
+# palabras del español. «LA» (Ley de Amparo) sólo en mayúscula: «la» es artículo.
+_SIGLAS_MINUSCULA = {s for s in _PR_SIGLAS if len(s) >= 3} | {
+    'CNPCF', 'CPF', 'LGSM', 'LFPA', 'LOPJF', 'LISR', 'LIVA', 'LGRA'}
+_RX_SIGLA_MINUSCULA = re.compile(
+    r'\b(' + '|'.join(sorted(_SIGLAS_MINUSCULA, key=len, reverse=True)) + r')\b', re.I)
+# «155 cnpp», «el 155 del CNPP», «los 155 y 156 del código nacional de
+# procedimientos penales», «en relación con el 11, inciso c), de la Ley Federal
+# de Armas…»: el número SIN la palabra artículo. Sólo cuenta si detrás va, pegada,
+# una sigla del vocabulario cerrado o el nombre de una ley federal del catálogo;
+# sin eso, un número suelto es una fecha, un importe o una foja.
+_RX_NUM_SIN_ARTICULO = re.compile(
+    r'(?<![\w.,/$#°º-])(?P<nums>' + _PR_NUM + r'(?:' + _PR_SEP + _PR_NUM + r')*)'
+    + _PR_INTER +
+    r'(?=(?P<cola>[^\n]{0,170}))',
+    re.IGNORECASE)
+_RX_SIGLA_PEGADA = re.compile(
+    r'\s*,?\s*(?:(?:de\s+la|de\s+los|del|de)\s+)?('
+    + '|'.join(sorted(_SIGLAS_MINUSCULA, key=len, reverse=True)) + r')\b', re.I)
+# Un año no es un artículo: «la reforma de 2008 del CNPP».
+_RX_ANTES_DE_ANIO = re.compile(r'\b(?:de|del|en|año|años|desde|hasta|hacia|para)\s+$', re.I)
+# Lo que separa una cita de la siguiente cuando las dos son de la misma ley:
+# «artículo 83, fracción III, en relación con el artículo 11 … de la Ley X».
+_RX_ENLACE_DE_CITAS = re.compile(
+    r'^\s*,?\s*(?:y|e|o|as[íi]\s+como|al\s+igual\s+que|en\s+relaci[óo]n\s+(?:con|a)'
+    r'|en\s+concordancia\s+con|en\s+correlaci[óo]n\s+con|en\s+armon[íi]a\s+con'
+    r'|relacionad[oa]s?\s+con|con)\s*(?:el|los|la|las|al|del)?\s*$', re.I)
+_RX_FIN_DE_FRASE = re.compile(r'[.!?;]["»”\')\]]*\s|\n')
+_RX_OTRA_CITA = re.compile(r'\bart[íi]culos?\b|\barts?\b|\bnumeral(?:es)?\b', re.I)
+
+
+def _nombre_de_sigla(sigla: str) -> str:
+    """El nombre de la ley de una sigla del vocabulario cerrado, o ''."""
+    s = (sigla or '').upper()
+    if s in _PR_SIGLAS:
+        return _PR_SIGLAS[s]
+    pista = globals().get('_ley_federal_de_pista')
+    return (pista(s) or '') if pista else ''
+
+
+# Lo que convierte un nombre federal en el de una ley LOCAL: «ley de vivienda
+# del estado de jalisco» no es la Ley de Vivienda federal aunque empiece igual.
+_RX_SIGUE_LOCAL = re.compile(
+    r'^(?:(?:del|de|para el|para la|de la)\s+(?:estado|ciudad de mexico|distrito federal|cdmx|entidad)\b'
+    r'|(?:estatal|local|estatales|locales)\b'
+    r'|(?:del|de|para el)\s+(?:aguascalientes|baja california|campeche|coahuila|colima|chiapas|chihuahua'
+    r'|durango|guanajuato|guerrero|hidalgo|jalisco|michoacan|morelos|nayarit|nuevo leon|oaxaca|puebla'
+    r'|queretaro|quintana roo|san luis potosi|sinaloa|sonora|tabasco|tamaulipas|tlaxcala|veracruz'
+    r'|yucatan|zacatecas)\b)')
+
+
+_ALIAS_NORMALIZADOS = []     # LEY_FEDERAL_ALIASES normalizados, una sola vez
+
+
+def _leyes_federales_en(texto: str) -> list:
+    """[(inicio, fin, nombre)] de cada ley federal que nombra `texto` según el
+    catálogo. Las posiciones son del texto normalizado (minúsculas, sin acentos
+    ni puntuación), que conserva el orden del original. No cuenta el nombre
+    federal que sigue con un estado («… del estado de jalisco»)."""
+    norm = globals().get('_normalizar_nombre_ley')
+    if not norm or not texto:
+        return []
+    h = f" {norm(texto)} "
+    hallados = []
+    if not _ALIAS_NORMALIZADOS:
+        _ALIAS_NORMALIZADOS.extend((norm(a), n) for a, n in LEY_FEDERAL_ALIASES.items())
+    candidatos = _ALIAS_NORMALIZADOS + list(_NOMBRES_FEDERALES["lista"])
+    for nombre_n, nombre in candidatos:
+        if not nombre_n:
+            continue
+        aguja = f" {nombre_n} "
+        i = h.find(aguja)
+        while i >= 0:
+            fin = i + len(aguja) - 1
+            if not _RX_SIGUE_LOCAL.match(h[fin:].lstrip()):
+                hallados.append((i, fin, nombre))
+            i = h.find(aguja, i + 1)
+    return hallados
+
+
+def _ley_federal_pegada(cola: str) -> str:
+    """La ley federal que va PEGADA detrás de la cita —«del código nacional de
+    procedimientos penales», «de la ley de amparo», «, Ley Agraria»—, escrita
+    como sea."""
+    m = re.match(r'\s*,?\s*(?:(?:de\s+la|de\s+los|del|de)\s+)?'
+                 r'(?:(?:citad[oa]|mism[oa]|propi[oa]|referid[oa])\s+)?', cola or '', re.I)
+    if not m:
+        return ''
+    leyes = [x for x in _leyes_federales_en(cola[m.end():m.end() + 160]) if x[0] == 0]
+    return max(leyes, key=lambda x: x[1])[2] if leyes else ''
+
+
+def _ley_pegada_al_numero(cola: str) -> str:
+    """Para el número escrito SIN «artículo»: la sigla o la ley federal que va
+    inmediatamente detrás. '' si no la hay (entonces no es una cita)."""
+    s = _RX_SIGLA_PEGADA.match(cola or '')
+    if s:
+        nombre = _nombre_de_sigla(s.group(1))
+        if nombre:
+            return nombre
+    # El nombre completo, sólo tras «de/del»: «el 155 del código nacional…».
+    if re.match(r'\s*,?\s*(?:de\s+la|de\s+los|del|de)\s+', cola or '', re.I):
+        return _ley_federal_pegada(cola)
+    return ''
+
+
+def _citas_sin_palabra_articulo(texto: str, tramos: list) -> list:
+    """[(números, ley, inicio, fin)] de las citas escritas sin «artículo»
+    («155 cnpp», «el 155 del código nacional de procedimientos penales»).
+    `tramos` son las citas con «artículo» ya leídas: lo que cae dentro no se
+    cuenta dos veces."""
+    salida = []
+    for m in _RX_NUM_SIN_ARTICULO.finditer(texto or ''):
+        ini = m.start('nums')
+        if any(a <= ini < b for a, b in tramos):
+            continue
+        cola = m.group('cola') or ''
+        # Barato primero: casi todo número suelto no lleva ni «de» ni sigla detrás.
+        if not re.match(r'\s*,?\s*(?:de\b|del\b|[A-Za-zÁÉÍÓÚáéíóú]{3,6}\b)', cola):
+            continue
+        ley = _ley_pegada_al_numero(cola)
+        if not ley:
+            continue
+        nums = _numeros_citados(m.group('nums'))
+        if len(nums) == 1 and len(nums[0]) == 4 and 1900 <= int(nums[0]) <= 2099 \
+                and _RX_ANTES_DE_ANIO.search(texto[max(0, ini - 12):ini]):
+            continue
+        if nums:
+            salida.append((nums, ley, m.start(), m.end()))
+    return salida
+
+
+def _ley_antepuesta(texto: str, ini: int) -> str:
+    """La ley que el abogado nombró ANTES del número, en la misma frase y sin
+    otra cita de por medio: «el CNPP, en su artículo 155», «las reglas del
+    código nacional de procedimientos penales (artículo 155)». '' si no hay."""
+    ventana = (texto or '')[max(0, ini - 220):ini]
+    cortes = list(_RX_FIN_DE_FRASE.finditer(ventana))
+    if cortes:
+        ventana = ventana[cortes[-1].end():]
+    if not ventana.strip() or _RX_OTRA_CITA.search(ventana):
+        return ''
+    candidatas = [(f, f - i, nombre) for i, f, nombre in _leyes_federales_en(ventana)]
+    norm = globals().get('_normalizar_nombre_ley')
+    if norm:
+        h = f" {norm(ventana)} "
+        for s in _SIGLAS_MINUSCULA:
+            aguja = f" {s.lower()} "
+            i = h.rfind(aguja)
+            if i >= 0:
+                nombre = _nombre_de_sigla(s)
+                if nombre:
+                    candidatas.append((i + len(aguja) - 1, len(aguja), nombre))
+    if not candidatas:
+        return ''
+    # La más cercana al número; a igual distancia, el nombre más largo.
+    return max(candidatas, key=lambda x: (x[0], x[1]))[2]
+
+
 def _ley_de_la_cola(cola: str, ultima_ley: str) -> str:
     """El nombre de la ley que sigue a una cita, o '' si el escrito no lo dice."""
     # La cola se corta donde empieza otra cosa: la cita siguiente o la frase.
-    corte = re.search(r'\bart[íi]culos?\b|\barts?\.|;', cola, re.I)
-    if corte:
-        cola = cola[:corte.start()]
+    cola = _cola_cortada(cola)
 
     m = _RX_LEY_COLA.search(cola)
     if m:
@@ -16352,11 +16844,26 @@ def _ley_de_la_cola(cola: str, ultima_ley: str) -> str:
         bruto = _recortar_ley(m.group(1).strip(' .,'))
         if bruto and not _RX_LEY_GENERICA.match(bruto):
             return bruto
+        # En minúsculas el recorte la deja en nada; el catálogo federal no
+        # depende de mayúsculas (15-dic-2026). Va ANTES de heredar: «del código
+        # nacional de procedimientos penales» no es «el citado código».
+        fed = _ley_federal_pegada(cola[m.start():])
+        if fed:
+            return fed
         if ultima_ley:
             return ultima_ley
+    else:
+        fed = _ley_federal_pegada(cola)
+        if fed:
+            return fed
     s = _RX_SIGLA.search(cola)
     if s:
         return _PR_SIGLAS[s.group(1).upper()]
+    s = _RX_SIGLA_MINUSCULA.search(cola)
+    if s:
+        nombre = _nombre_de_sigla(s.group(1))
+        if nombre:
+            return nombre
     if _RX_CONSTITUCIONAL.search(cola):
         return _PR_SIGLAS['CPEUM']
     if _RX_ANAFORA.search(cola) and ultima_ley:
@@ -16577,7 +17084,7 @@ def _registro_citado_valido(texto, m):
 
 
 def _extract_legal_citations(text: str, pregunta_coidh: Optional[str] = None,
-                              previo_coidh: Optional[str] = None) -> dict:
+                              previo_coidh: Optional[str] = None, registrar: bool = True) -> dict:
     """
     Parse a legal document text to extract specific citations for direct lookup.
     
@@ -16613,52 +17120,95 @@ def _extract_legal_citations(text: str, pregunta_coidh: Optional[str] = None,
     # se le entregaba el artículo de otra ley y después se le preguntaba si la
     # cita del escrito era correcta. Contestaba que no podía validarla —y tenía
     # razón—, y eso es lo que un abogado leyó en la pantalla, y en un anuncio.
-    for match in _RX_CITA.finditer(text):
-        nums_raw = match.group('nums')
+    text = text or ""
+
+    def _estado_de_la_cita(ini: int, fin: int, law_hint: str) -> Optional[str]:
+        """El estado que se nombra cerca de la cita (200 caracteres a cada
+        lado). Ninguno si la ley citada sólo puede ser federal (15-dic-2026):
+        el CNPP citado en una pregunta sobre Querétaro sigue siendo el CNPP."""
+        if law_hint and (_es_cpeum(law_hint, hay_estado=True) or _ley_de_alcance_nacional(law_hint)):
+            return None
+        # Sin acentos y por palabras enteras (15-dic-2026): antes «Michoacán»,
+        # «Nuevo León» o «Yucatán» con su acento no se reconocían. Y si se
+        # nombran dos estados, el MÁS CERCANO a la cita (antes ganaba el primero
+        # del abecedario); el que va en el nombre de la ley, antes que ninguno.
+        ley_n = " " + _normalizar_nombre_ley(law_hint or "") + " "
+        antes = " " + _normalizar_nombre_ley(text[max(0, ini - 200):ini]) + " "
+        despues = " " + _normalizar_nombre_ley(text[fin:fin + 200]) + " "
+        mejor = None
+        for estado in ESTADOS_MEXICO:
+            variantes = [_normalizar_nombre_ley(estado.replace("_", " "))]
+            if estado == "CIUDAD_DE_MEXICO":
+                variantes += ["cdmx", "distrito federal"]
+            for v in variantes:
+                aguja = f" {v} "
+                distancias = [0] if aguja in ley_n else []
+                i = despues.find(aguja)
+                if i >= 0:
+                    distancias.append(1 + i)
+                j = antes.rfind(aguja)
+                if j >= 0:
+                    distancias.append(1 + len(antes) - j)
+                for d in distancias:
+                    # A igual distancia, el nombre más largo: «Baja California Sur».
+                    if mejor is None or (d, -len(v)) < mejor[0]:
+                        mejor = ((d, -len(v)), estado)
+        return mejor[1] if mejor else None
+
+    # Primero la ley de cada cita; después se completan las que no la dicen.
+    _citas = list(_RX_CITA.finditer(text))
+    _leyes_cita = []
+    for match in _citas:
         law_hint = _ley_de_la_cola(match.group('cola'), _ultima_ley)
+        if not law_hint:
+            # LA LEY ANTES DEL NÚMERO (15-dic-2026): «el CNPP, en su artículo
+            # 155», «a la luz de las reglas del código nacional de procedimientos
+            # penales (artículo 155)». Ver _ley_antepuesta.
+            law_hint = _ley_antepuesta(text, match.start())
         if law_hint:
             _ultima_ley = law_hint
-        
+        _leyes_cita.append(law_hint)
+    # LA CADENA (15-dic-2026): «artículo 83, fracción III, en relación con el
+    # artículo 11, inciso c), de la Ley Federal de Armas de Fuego y Explosivos».
+    # La ley va una sola vez, al final, y el 83 se quedaba sin ella. De atrás
+    # hacia adelante, para que una cadena de tres herede de la última.
+    for i in range(len(_citas) - 2, -1, -1):
+        if (not _leyes_cita[i] and _leyes_cita[i + 1]
+                and _RX_ENLACE_DE_CITAS.match(text[_citas[i].end():_citas[i + 1].start()])):
+            _leyes_cita[i] = _leyes_cita[i + 1]
+
+    for match, law_hint in zip(_citas, _leyes_cita):
         # Parse individual numbers from "163, 8 y 2110" or "14 al 16"
-        nums = _numeros_citados(nums_raw)   # «14 al 16» se despliega artículo a artículo
+        nums = _numeros_citados(match.group('nums'))   # «14 al 16» se despliega artículo a artículo
         if nums:
-            # Detect state from nearby context (within 200 chars after the match)
-            state_hint = None
-            context_after = text[match.end():match.end() + 200]
-            context_before = text[max(0, match.start() - 200):match.start()]
-            nearby = context_before + " " + (law_hint or "") + " " + context_after
-            
-            for estado in ESTADOS_MEXICO:
-                estado_variants = [
-                    estado.replace("_", " ").title(),
-                    estado.replace("_", " "),
-                    estado,
-                ]
-                # Also handle CDMX / Ciudad de México
-                if estado == "CIUDAD_DE_MEXICO":
-                    estado_variants.extend(["CDMX", "Ciudad de México", "Ciudad de Mexico"])
-                if estado == "QUERETARO":
-                    estado_variants.extend(["Querétaro"])
-                    
-                for variant in estado_variants:
-                    if variant.lower() in nearby.lower():
-                        state_hint = estado
-                        break
-                if state_hint:
-                    break
-            
             result["articles"].append({
                 "nums": nums[:15],  # Cap at 15 articles per citation group
                 "law_hint": (law_hint or "").strip()[:120],
-                "state_hint": state_hint,
+                "state_hint": _estado_de_la_cita(match.start(), match.end(), law_hint),
             })
+
+    # SIN LA PALABRA «ARTÍCULO» (15-dic-2026): «155 cnpp», «el 155 del CNPP»,
+    # «el 155 del código nacional de procedimientos penales». Sólo con la ley
+    # pegada detrás; ver _citas_sin_palabra_articulo.
+    for nums, law_hint, ini, fin in _citas_sin_palabra_articulo(
+            text, [(m.start(), m.end()) for m in _citas]):
+        result["articles"].append({
+            "nums": nums[:15],
+            "law_hint": law_hint.strip()[:120],
+            "state_hint": _estado_de_la_cita(ini, fin, law_hint),
+        })
     
     # ── Deduplicate article numbers across all groups ──
     all_nums = set()
     for group in result["articles"]:
         all_nums.update(group["nums"])
-    print(f"   📌 CITATIONS EXTRACTED: {len(all_nums)} unique article numbers across {len(result['articles'])} groups")
-    print(f"   📌 ARTICLE NUMS: {sorted(all_nums, key=lambda x: int(x) if x.isdigit() else 0)[:30]}")
+    if registrar:
+        print(f"   📌 CITATIONS EXTRACTED: {len(all_nums)} unique article numbers across {len(result['articles'])} groups")
+        print(f"   📌 ARTICLE NUMS: {sorted(all_nums, key=lambda x: int(x) if x.isdigit() else 0)[:30]}")
+        # Con su ley (15-dic-2026): sin ella no se ve si la cita llegó entera.
+        for _g in result["articles"][:12]:
+            print(f"   📌 CITA: {_g['nums'][:6]} · «{(_g.get('law_hint') or '—')[:60]}»"
+                  + (f" · {_g['state_hint']}" if _g.get("state_hint") else ""))
     
     # ── 2. Registros digitales (ver _RX_REGISTRO_CITADO) ──
     # En el orden en que aparecen: con el tope de 20, el que el abogado nombró
@@ -16765,6 +17315,74 @@ async def _articulo_federal_exacto(ley: str, art_num) -> list:
         return (clase, ref, int(pl.get("chunk_index") or 0))
 
     return sorted(pts, key=_orden)[:6]
+
+
+# ── EL ARTÍCULO CONSTITUCIONAL, POR SU NÚMERO (15-dic-2026) ─────────────────
+# La CPEUM vive en `bloque_constitucional` (1,071 trozos desde la v4 de
+# octubre) y NINGÚN camino la traía por número:
+#   · la búsqueda directa sólo mira las colecciones de leyes, así que «artículo
+#     19 constitucional» buscaba un 19 en las estatales y en la federal;
+#   · `_deterministic_article_fetch` pide el `ref` exacto «Art. 19 CPEUM», y en
+#     la v4 un artículo de varios trozos se llama «Art. 19 CPEUM (parte 1)»:
+#     justo los largos —el 1o., el 16, el 19, el 20— no casaban nunca;
+#   · la inyección múltiple de la CPEUM lee 500 de los 1,071 trozos y exige el
+#     campo `sustantivo`, que la v4 ya no escribe: no inyecta nada desde octubre.
+# `articulo_num` está indexado (entero) en bloque_constitucional: se pide por él.
+_CPEUM_ORIGEN = "Constitución Política de los Estados Unidos Mexicanos"
+
+
+def _es_cpeum(law_hint: str, hay_estado: bool = False) -> bool:
+    """¿La pista de ley es la Constitución federal? «Constitución» a secas o
+    «Carta Magna» sólo si no se nombra un estado junto a la cita (ahí puede ser
+    la constitución local)."""
+    h = _normalizar_nombre_ley(law_hint)
+    if not h:
+        return False
+    if h.startswith("constitucion politica de los estados unidos mexicanos") or h in (
+            "cpeum", "constitucion federal", "constitucion general", "constitucion politica federal",
+            "constitucion general de la republica"):
+        return True
+    return not hay_estado and h in ("constitucion", "constitucion politica", "carta magna")
+
+
+async def _articulo_cpeum_exacto(art_num) -> list:
+    """Los trozos de ESE artículo de la CPEUM, en el orden de sus partes, sin
+    transitorios. Vacío si no existe o si Qdrant falla."""
+    m = re.match(r"\d+", str(art_num).strip())
+    if not m:
+        return []
+    try:
+        async with QDRANT_SEM:
+            pts, _ = await qdrant_client.scroll(
+                collection_name=FIXED_SILOS["constitucional"],
+                scroll_filter=Filter(must=[
+                    FieldCondition(key="origen", match=MatchValue(value=_CPEUM_ORIGEN)),
+                    FieldCondition(key="articulo_num", match=MatchValue(value=int(m.group()))),
+                ]),
+                limit=12, with_payload=True, with_vectors=False)
+    except Exception as e:
+        print(f"   ⚠️ DIRECT LOOKUP CPEUM (art. {art_num}): {err(e)}")
+        return []
+    pts = [p for p in pts if str((p.payload or {}).get("es_transitorio", "")).lower() != "true"]
+
+    def _parte(p):
+        try:
+            return int((p.payload or {}).get("chunk_index") or 0)
+        except (TypeError, ValueError):
+            return 0
+    return sorted(pts, key=_parte)[:8]
+
+
+def _resultado_cpeum(p, score: float = 1.0) -> "SearchResult":
+    pl = p.payload or {}
+    return SearchResult(
+        id=str(p.id), score=score,
+        texto=pl.get("texto") or pl.get("texto_visible") or "",
+        ref=pl.get("ref"), origen=pl.get("origen") or _CPEUM_ORIGEN,
+        jurisdiccion=pl.get("jurisdiccion"), entidad=pl.get("entidad"),
+        silo=FIXED_SILOS["constitucional"],
+        pdf_url=pl.get("pdf_url") or pl.get("url_pdf") or PDF_CONSTITUCION,
+    )
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -17265,9 +17883,20 @@ async def _buscar_articulos_citados(
     for cite_group in citations.get("articles", []):
         law_hint = cite_group.get("law_hint", "")
         state_hint = cite_group.get("state_hint") or effective_estado
-        # Con una entidad nombrada junto a la cita, es ley local: no se toca.
-        _fed = (_ley_federal_de_pista(law_hint, permitir_prefijo=not estado)
-                if law_hint and _federal_permitida and not cite_group.get("state_hint") else None)
+        # Con una entidad nombrada junto a la cita, es ley local: no se toca…
+        # salvo que la ley sólo pueda ser federal (el CNPP, la Ley de Amparo, la
+        # Ley Federal de Armas…): ver _ley_de_alcance_nacional (15-dic-2026).
+        # La Constitución va a su colección, por número (ver _articulo_cpeum_exacto).
+        # Con «constitucional» apagado en el selector no se busca en ninguna otra:
+        # el 19 de otra ley no es el 19 constitucional.
+        _cpeum = bool(law_hint) and _es_cpeum(law_hint, hay_estado=bool(cite_group.get("state_hint")))
+        if _cpeum and not fuentes_sel.permitida(FIXED_SILOS["constitucional"]):
+            print(f"   📌 DIRECT LOOKUP: CPEUM arts. {cite_group['nums'][:6]} — constitucional apagado, no se busca")
+            continue
+        _fed = None
+        if law_hint and _federal_permitida and not _cpeum:
+            _fed = (_ley_federal_de_pista(law_hint, permitir_prefijo=not estado)
+                    if not cite_group.get("state_hint") else _ley_de_alcance_nacional(law_hint))
         if _fed:
             print(f"   📌 DIRECT LOOKUP: «{law_hint[:60]}» → federal «{_fed[:70]}»")
 
@@ -17275,6 +17904,19 @@ async def _buscar_articulos_citados(
             if lookup_count >= MAX_LOOKUPS:
                 break
             lookup_count += 1
+
+            if _cpeum:
+                _exactos = await _articulo_cpeum_exacto(art_num)
+                for _p in _exactos:
+                    if str(_p.id) not in seen_ids:
+                        seen_ids.add(str(_p.id))
+                        results.append(_resultado_cpeum(_p))
+                if _exactos:
+                    found_refs.append(f"Art. {art_num} CPEUM")
+                else:
+                    not_found_refs.append(art_num)
+                    print(f"   🕳️ HUECO: CPEUM art. {art_num} — no está en {FIXED_SILOS['constitucional']}")
+                continue
 
             if _fed:
                 _exactos = await _articulo_federal_exacto(_fed, art_num)
@@ -17300,6 +17942,12 @@ async def _buscar_articulos_citados(
                     found_refs.append(f"Art. {art_num}")
                 else:
                     not_found_refs.append(art_num)
+                    # EL HUECO, CON NOMBRE (15-dic-2026): la cita nombra una ley
+                    # federal que tenemos y ese número no está. Es lo que acaba
+                    # en «no cuento con el texto del artículo…»; con esta línea
+                    # se cuentan en los registros de Render y se recargan.
+                    print(f"   🕳️ HUECO: {_fed[:70]} art. {art_num} — no está en "
+                          f"{FIXED_SILOS['federal']} (ley + articulo_num)")
                 continue
 
             # Build filter: ref matching article number
@@ -18650,6 +19298,10 @@ async def chat_endpoint(request: ChatRequest, http_request: Request):
     # del perfil. `_coidh_info` junta lo que sale en la línea «⚖️ COIDH:».
     _pregunta_coidh = ("" if (has_document or is_sentencia or is_precedentes_mode)
                        else (last_user_message or "")[:4000])
+    # LO QUE ESCRIBIÓ EL ABOGADO, tal cual (15-dic-2026). Dentro de
+    # `_perform_retrieval`, `last_user_message` pasa a ser la REESCRITURA del
+    # hilo; las citas expresas salen de las dos. Ver _citas_de_la_pregunta.
+    _pregunta_original = last_user_message or ""
     _previo_coidh = None
     _coidh_info: Dict[str, Any] = {}
     _coidh_estado: Dict[str, Any] = {}
@@ -18697,6 +19349,9 @@ async def chat_endpoint(request: ChatRequest, http_request: Request):
             search_results = []
             doc_id_map = {}
             context_xml = ""
+            # Los preceptos que nombra el Estratega (ver _citas_de_preceptos):
+            # la tarea se crea cuando él contesta y se espera en la mezcla.
+            _preceptos_task = None
 
             if is_precedentes_mode:
                 # ── PRECEDENTES: SCJN | TCC | ALL (unificado) ────────────────────────
@@ -19034,8 +19689,25 @@ async def chat_endpoint(request: ChatRequest, http_request: Request):
                     # Corte IDH (25-sep-2026): los casos salen de la PREGUNTA,
                     # no de la reescritura del hilo, y sólo pasan si la puerta
                     # (COIDH_ACTIVO) se abre para este usuario.
+                    #
+                    # LAS CITAS SALEN DE LO QUE ESCRIBIÓ EL ABOGADO (15-dic-2026).
+                    # Aquí `last_user_message` ya es la REESCRITURA del hilo. David,
+                    # en su cuenta: un mensaje de 1,851 caracteres con los hechos
+                    # del caso y, al final, «a la luz de las reglas del código
+                    # nacional de procedimientos penales (artículo 155)». La
+                    # reescritura sólo vio los primeros 600 y lo volvió «Reglas de
+                    # competencia territorial y declinatoria entre fiscalías…»:
+                    # CITATIONS EXTRACTED 0, la búsqueda directa no trajo nada y la
+                    # respuesta dijo «No cuento con el texto del artículo 155 del
+                    # CNPP». Ahora se extraen de la pregunta original Y de la
+                    # reescritura (que en un seguimiento corto aporta la ley que
+                    # el abogado no repitió: «¿y el 156?»).
+                    # Los nombres federales de Qdrant, antes de leer las citas: en
+                    # una instancia recién arrancada el detector sólo tendría los alias.
+                    await _nombres_leyes_federales()
                     _citations = _extract_legal_citations(
-                        last_user_message, pregunta_coidh=_pregunta_coidh, previo_coidh=_previo_coidh)
+                        _texto_para_citas(_pregunta_original, last_user_message),
+                        pregunta_coidh=_pregunta_coidh, previo_coidh=_previo_coidh)
                     if _citations.get("casos_coidh"):
                         _coidh_info["resueltos"] = [
                             ",".join((c.get("llaves") or [c.get("doc_id") or "ambigua"])[:3])
@@ -19043,9 +19715,11 @@ async def chat_endpoint(request: ChatRequest, http_request: Request):
                         if not await _coidh_permitido():
                             _citations["casos_coidh"] = []
                     _has_explicit_citations = bool(_citations)
-                    
+
                     if _has_explicit_citations:
-                        print(f"   🎯 DIRECT LOOKUP: {len(_citations)} citas explícitas detectadas en query")
+                        print(f"   🎯 DIRECT LOOKUP: {sum(len(g.get('nums') or []) for g in _citations.get('articles', []))} "
+                              f"artículos, {len(_citations.get('registros') or [])} registros y "
+                              f"{len(_citations.get('tesis_nums') or [])} claves citados en la pregunta")
                         _direct_task = asyncio.create_task(
                             _direct_article_lookup(_citations, effective_estado)
                         )
@@ -19191,6 +19865,18 @@ async def chat_endpoint(request: ChatRequest, http_request: Request):
                     # El Estratega ya dictaminó: que su veredicto salga de aquí.
                     if isinstance(legal_plan, dict):
                         _plan_estratega.update(_fuero_coherente(legal_plan, effective_estado))
+
+                    # SUS PRECEPTOS, POR NÚMERO (15-dic-2026): corren mientras la
+                    # pasada por concepto y el suplemento de materia; se esperan en
+                    # la mezcla. Ver _citas_de_preceptos. ESTRATEGA_PRECEPTOS=off.
+                    if (isinstance(legal_plan, dict) and legal_plan.get("preceptos_clave")
+                            and os.getenv("ESTRATEGA_PRECEPTOS", "on").lower() not in ("off", "false", "0")):
+                        try:
+                            _cit_plan = _citas_de_preceptos(legal_plan["preceptos_clave"], _citations)
+                            if _cit_plan["articles"]:
+                                _preceptos_task = asyncio.create_task(_direct_article_lookup(_cit_plan, None))
+                        except Exception as _e_pc:
+                            print(f"   ⚠️ Preceptos del Estratega (no fatal): {err(_e_pc)}")
 
                     # ── LA LEY LA DECIDE LA MATERIA, NO EL LUGAR ─────────────
                     # (28-sep-2026, ley_aplicable.py) «Un pagaré en Querétaro»
@@ -19436,6 +20122,20 @@ async def chat_endpoint(request: ChatRequest, http_request: Request):
                     # Lo que el usuario citó por su nombre no lo quita el
                     # filtro de ley ajena de más abajo: lo pidió él.
                     _ids_explicitos = set()
+                    # Los preceptos del Estratega van detrás de lo que citó el
+                    # abogado y delante de lo semántico. No entran en
+                    # _ids_explicitos: los nombró el modelo, no el usuario.
+                    _de_plan = []
+                    if _preceptos_task is not None:
+                        try:
+                            _de_plan = list(await _preceptos_task)
+                            print(f"   📐 PRECEPTOS DEL ESTRATEGA: +{len(_de_plan)} trozo(s) "
+                                  f"{[getattr(r, 'ref', '') for r in _de_plan][:8]}")
+                        except Exception as _e_pc:
+                            print(f"   ⚠️ Preceptos del Estratega (no fatal): {err(_e_pc)}")
+                    if _de_plan:
+                        _ids_plan = {r.id for r in _de_plan}
+                        semantic_results = _de_plan + [r for r in semantic_results if r.id not in _ids_plan]
                     if _has_explicit_citations:
                         try:
                             direct_results = await _direct_task
@@ -20605,9 +21305,13 @@ async def chat_endpoint(request: ChatRequest, http_request: Request):
                                 _cabeza = (f"ORDENAMIENTOS DE {estado_humano.upper()} MÁS PRESENTES EN ESTE "
                                            f"CONTEXTO (los {_tope} con más fragmentos, de {len(_orden)} en total):")
                                 _cola = f"\n  · …y {_sobran} ordenamiento(s) más, no listados aquí"
-                                _regla = ("REGLA: cita únicamente ordenamientos que estén en tu contexto. Si el que "
-                                          "hace falta no aparece, dilo —«no recuperé el [nombre] en esta búsqueda»— "
-                                          "y ofrece reformular. Está PROHIBIDO citar un artículo de otro "
+                                # 15-dic-2026: ya no dicta «no recuperé el [nombre] en
+                                # esta búsqueda» ni «ofrece reformular». Ver INVENTORY_CONTEXT.
+                                _regla = ("REGLA: cita con número y texto únicamente ordenamientos que estén en tu "
+                                          "contexto. Si el que hace falta no aparece, nómbralo y di qué figura "
+                                          "regula, sin transcribirlo ni atribuirle texto (con número sólo si el "
+                                          "usuario lo citó así), y sigue con lo que sí tienes; no digas que no lo "
+                                          "recuperaste ni pidas reformular. Está PROHIBIDO citar un artículo de otro "
                                           "ordenamiento en su lugar, aunque el número coincida: el mismo número "
                                           "dice cosas distintas en cada ley.")
                             else:
@@ -20615,8 +21319,10 @@ async def chat_endpoint(request: ChatRequest, http_request: Request):
                                            f"—y son TODOS los que tienes de esa entidad—:")
                                 _cola = ""
                                 _regla = ("REGLA: si la consulta se refiere a un ordenamiento de esa entidad que "
-                                          "NO figura en esta lista, dilo con esas palabras —«no recuperé el "
-                                          "[nombre] en esta búsqueda»— y ofrece reformular. Está PROHIBIDO citar "
+                                          "NO figura en esta lista, nómbralo y di qué figura regula, sin "
+                                          "transcribirlo ni atribuirle texto (con número sólo si el usuario lo citó "
+                                          "así), y sigue con lo que sí tienes; no digas que no lo recuperaste ni "
+                                          "pidas reformular. Está PROHIBIDO citar "
                                           "un artículo de otro ordenamiento en su lugar, aunque el número coincida: "
                                           "el mismo número dice cosas distintas en cada ley.")
                             # CUÁNTO tenemos de cada uno, no sólo cuáles.
@@ -20896,8 +21602,10 @@ async def chat_endpoint(request: ChatRequest, http_request: Request):
                         active_model = DEEPSEEK_OFFICIAL_CHAT_MODEL
                         max_tokens = 25000
                     else:
+                        # gpt-5-mini hasta su retiro (11-dic-2026); ahora el de
+                        # los ayudantes, que es luna con razonamiento `none`.
                         active_client = chat_client
-                        active_model = "gpt-5-mini"
+                        active_model = AYUDANTES_MODEL
                         max_tokens = 25000
                     print(f"   ⚖️ Modelo PRECEDENTES: {active_model} | max_tokens: {max_tokens}")
                 elif is_chat_flash:
@@ -21866,14 +22574,14 @@ Evita contradicciones y estructura la respuesta de forma impecable usando format
                     # Precedentes es síntesis: con esfuerzo de razonamiento
                     # mínimo gpt-5-mini da el primer token en <1 s (medido) en
                     # vez de gastar medio minuto pensando en silencio.
-                    if is_precedentes_mode and "gpt-5" in active_model:
+                    if is_precedentes_mode and active_model.startswith(("gpt-5", "gpt-6")):
                         # `minimal` NO es universal: gpt-5.4-nano lo rechaza con
                         # 400 y sólo admite none/low/medium/high/xhigh (probado
-                        # contra la API el 2-sep-2026). El escalón más bajo que
-                        # sí entiende es `none`, que es lo que este modo quiere:
-                        # síntesis, no razonamiento.
-                        api_kwargs["reasoning_effort"] = (
-                            "minimal" if "mini" in active_model else "none")
+                        # contra la API el 2-sep-2026), y gpt-6-luna igual
+                        # (15-dic-2026). El escalón más bajo que sí entiende es
+                        # `none`, que es lo que este modo quiere: síntesis, no
+                        # razonamiento.
+                        api_kwargs["reasoning_effort"] = _esfuerzo_minimo(active_model)
 
                     # Redacción Pro/Ultra fijan su nivel de razonamiento: sin
                     # esto los modelos 5.6 razonan a `medium` y el escrito
@@ -22094,8 +22802,12 @@ Evita contradicciones y estructura la respuesta de forma impecable usando format
                                     _eb["thinking"] = {"type": "disabled"}
                                     _kw["extra_body"] = _eb
                                     _kw.pop("reasoning_effort", None)
-                                elif "gpt-5" in _m:
-                                    _kw["reasoning_effort"] = "minimal"
+                                elif _m.startswith(("gpt-5", "gpt-6")):
+                                    # Luna (el chat) y las familias 5.4/5.6 dan
+                                    # 400 con `minimal`; antes caía aquí sólo
+                                    # «gpt-5…» y a luna se le quitaba el nivel,
+                                    # que es volver a SU razonamiento por omisión.
+                                    _kw["reasoning_effort"] = _esfuerzo_minimo(_m)
                                 else:
                                     _kw.pop("reasoning_effort", None)
                                 print(f"   🔁 REINTENTO SIN RAZONAR sobre {active_model} "
@@ -22850,7 +23562,9 @@ async def enhance_legal_text(request: EnhanceRequest):
             context=context_xml,
         )
         
-        # Llamar a GPT-5 Mini
+        # El modelo de los ayudantes (luna desde el 15-dic-2026). La temperatura
+        # 0.3 sólo la acepta con el razonamiento en `none`: sin él, luna —y
+        # gpt-5-mini antes— dan 400 «Only the default (1) value is supported».
         response = await chat_client.chat.completions.create(
             model=CHAT_MODEL,
             messages=[
@@ -22859,6 +23573,7 @@ async def enhance_legal_text(request: EnhanceRequest):
             ],
             temperature=0.3,  # Más conservador para mantener fidelidad
             max_completion_tokens=8000,
+            reasoning_effort=_esfuerzo_minimo(CHAT_MODEL),
         )
         
         enhanced_text = response.choices[0].message.content
@@ -29098,8 +29813,10 @@ def _aviso_de_cobertura(nombres: list) -> str:
         + "\n".join(flojos[:8])
         + "\n\nREGLA: de esos ordenamientos SÓLO puedes citar los artículos que"
           " aparezcan literalmente en tu contexto. Si el artículo que hace falta"
-          " no está, DILO —«no tengo indexado ese artículo del [nombre]»— y"
-          " responde con lo que sí tengas, o con el marco federal si aplica."
+          " no está, nombra el ordenamiento y la figura, sin número ni texto"
+          " (salvo el número que el usuario haya citado), sin anunciarlo como"
+          " faltante («no tengo indexado…», «no cuento con…»), y responde con lo"
+          " que sí tengas, o con el marco federal si aplica."
           " Está PROHIBIDO completar de memoria lo que falta: la numeración"
           " cambia entre entidades y un artículo recordado acaba siendo el de"
           " otro código."
