@@ -29,13 +29,16 @@ trata como el de cualquier motor (el aviso de respuesta truncada).
     consulta va a luna.
 
 INTERRUPTOR: CHAT_CLAUDE en Render.
-  · "off" (por omisión desde el 15-dic-2026, decisión de David): nadie. El chat
-    le manda a Claude una mediana de 125K tokens, y por encima de 100K Haiku
-    cobra 5×: cada dólar de crédito ahorraba unos 24 centavos de luna. El
-    crédito se guarda para los documentos, donde rinde más.
-  · "on" (fue el valor por omisión del 18-nov al 15-dic-2026): todos.
+  · "on" (por omisión; volvió el 16-dic-2026 a pedido de David): todos. Sin
+    saldo, el chat sigue con luna hasta la renovación. Estuvo apagado del 15 al
+    16-dic para guardar el crédito a los documentos, pero en el banco a ciegas
+    del 16-dic ni Haiku ni Sonnet sirvieron allí (contaban lo que no tenían), y
+    el crédito vuelve al chat. Rinde poco: el chat le manda una mediana de 125K
+    tokens y por encima de 100K Haiku cobra 5×, así que cada dólar de crédito
+    ahorra unos 24 centavos de luna.
   · "prueba": sólo los correos de CHAT_CLAUDE_CORREOS, o los administradores
     si está vacía.
+  · "off": nadie (el valor por omisión del 15 al 16-dic-2026).
 
 Razonamiento ENCENDIDO con esfuerzo BAJO en las tres rutas (decisión de David,
 18-nov-2026): sin razonar, Haiku dio el pagaré a diez años y contestó una
@@ -98,8 +101,8 @@ def configurar(supabase_admin, correos_admin) -> None:
 
 
 def _modo() -> str:
-    m = os.getenv("CHAT_CLAUDE", "off").strip().lower()
-    return m if m in ("on", "off", "prueba") else "off"
+    m = os.getenv("CHAT_CLAUDE", "on").strip().lower()
+    return m if m in ("on", "off", "prueba") else "on"
 
 
 def razona() -> bool:
