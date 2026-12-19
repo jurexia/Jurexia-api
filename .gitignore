@@ -103,6 +103,9 @@ scripts/
 # fuente OAJ calla siempre —a propósito: sin tabla no se inventa porcentaje— y
 # nadie notaría que la tarjeta volvió al acervo viejo.
 !oaj_calibracion.json
+# Los casos reales del sello por cita (19-dic-2026) que lee test_sello_citas.py:
+# sólo el párrafo de la cita y el documento citado, sin nombres ni correos.
+!datos/sello_citas/casos_reales.json
 _catalog_*.json
 sise_*.json
 debug_resp.json

@@ -22860,6 +22860,7 @@ Evita contradicciones y estructura la respuesta de forma impecable usando format
                 # de correspondencia y CITATION_META.sources las vean. El texto
                 # ya salió así por el stream; la pantalla aplica la misma regla.
                 content_buffer = expandir_citas_doc_id(content_buffer)
+                _texto_del_sello = content_buffer   # los ids como los vio la pantalla
                 uuid_repair_map: Dict[str, str] = {}  # hallucinated_uuid → real_uuid
                 if doc_id_map and content_buffer:
                     # Una sola pasada: repara el búfer (para que la validación
@@ -22873,6 +22874,22 @@ Evita contradicciones y estructura la respuesta de forma impecable usando format
                                        if k != v and v in doc_id_map}
                     if uuid_repair_map:
                         print(f"   🔒 UUID REPAIR MAP: {len(uuid_repair_map)} alucinados → reales")
+
+                # ── SELLO POR CITA (19-dic-2026) ─────────────────────────
+                # Cada cita, cotejada contra su fuente con lo que ya está en
+                # doc_id_map: qué transcribe, qué artículo, ley, registro o
+                # clave nombra, y si la tesis sigue vigente. Sin modelo, en
+                # milisegundos. Viaja en CITATION_META["sello"]; SELLO_CITAS=off
+                # lo apaga sin desplegar. Ver sello_citas.py y SELLO.md.
+                _sello_por_cita = None
+                if doc_id_map:
+                    try:
+                        import sello_citas as _sc
+                        _sello_por_cita = _sc.sellar(_texto_del_sello, doc_id_map, uuid_repair_map, humanize_origen)
+                        if _sello_por_cita:
+                            print(_sc.linea_de_registro(_sello_por_cita))
+                    except Exception as _e_sc:
+                        print(f"   ⚠️ Sello por cita falló (no fatal): {err(_e_sc)}")
 
                 # ── Apéndice de fuentes de internet ──────────────────────
                 # Se emite DESDE EL BACKEND, no se le pide al modelo. Dos
@@ -23176,6 +23193,7 @@ Evita contradicciones y estructura la respuesta de forma impecable usando format
                         "invalid_ids": [c.doc_id for c in validation.citations if c.status == "invalid"],
                         "sources": sources_map,
                         "repaired": len(uuid_repair_map),  # Count of repaired UUIDs for monitoring
+                        **({"sello": _sello_por_cita} if _sello_por_cita else {}),
                     })
                     yield f"\n\n<!-- CITATION_META:{meta} -->"
 
@@ -24012,11 +24030,23 @@ Usa este texto como base para continuar, modificar o mejorar según las instrucc
                                     "materia": doc.materia_meta or None,
                                     **_campos_vigencia(doc),   # sello de vigencia (25-sep-2026)
                                 }
+                        # Sello por cita, como en /chat (19-dic-2026). Aquí no hay
+                        # reparación de ids: se sella el texto tal como salió.
+                        _sello_por_cita = None
+                        try:
+                            import sello_citas as _sc
+                            _sello_por_cita = _sc.sellar(expandir_citas_doc_id(content_buffer), doc_id_map,
+                                                         None, humanize_origen)
+                            if _sello_por_cita:
+                                print(_sc.linea_de_registro(_sello_por_cita).replace("SELLO", "SENTENCIA · SELLO", 1))
+                        except Exception as _e_sc:
+                            print(f"   ⚠️ Sello por cita falló (no fatal): {err(_e_sc)}")
                         meta = json.dumps({
                             "valid": validation.valid_count,
                             "invalid": validation.invalid_count,
                             "total": validation.total_citations,
-                            "sources": sources_map
+                            "sources": sources_map,
+                            **({"sello": _sello_por_cita} if _sello_por_cita else {}),
                         })
                         yield f"\n\n<!-- CITATION_META:{meta} -->"
                 

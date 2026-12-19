@@ -1,0 +1,462 @@
+[
+ {
+  "nombre": "literal_1152_ccdf",
+  "texto": "El artículo 1152 fija los plazos de inmuebles, que son de cinco años con buena fe (fracciones I y II) y de diez años de mala fe (fracción III):\n\n> \"Los bienes inmuebles se prescriben: I.- En cinco años, cuando se poseen en concepto de propietario, con buena fe, pacífica, contínua y públicamente; ... III.- En diez años, cuando se poseen de mala fe, si la posesión es en concepto de propietario, pacífica, contínua y pública...\" -- *Artículo 1152, Código Civil para el Distrito Federal* [Doc ID: 7e9111d2-6a1a-5f74-add4-f812d28424b0]",
+  "docs": {
+   "7e9111d2-6a1a-5f74-add4-f812d28424b0": {
+    "silo": "leyes_cdmx",
+    "origen": "Código Civil para el Distrito Federal",
+    "ref": "Artículo 1152",
+    "texto": "ARTICULO 1152.- Los bienes inmuebles se prescriben:\nI.- En cinco años, cuando se poseen en concepto de propietario, con buena fe, pacífica, contínua y públicamente;\nII.- En cinco años, cuando los inmuebles hayan sido objeto de una inscripción de posesión;\nIII.- En diez años, cuando se poseen de mala fe, si la posesión es en concepto de propietario, pacífica, contínua y pública;\nIV.- Se aumentará en una tercera parte el tiempo señalado en las fracciones I y III, si se demuestra, por quien tenga interés jurídico en ello, que el poseedor de finca rústica no la ha cultivado durante la mayor parte del tiempo que la ha poseído, o que por no haber hecho el poseedor de finca urbana las reparaciones necesarias, ésta ha permanecido deshabitada la mayor parte del tiempo que ha estado en poder de aquél."
+   }
+  },
+  "esperado": {
+   "7e9111d2-6a1a-5f74-add4-f812d28424b0": [
+    "verificada",
+    "literal"
+   ]
+  }
+ },
+ {
+  "nombre": "errata_oficial_sic_1157",
+  "texto": "Además, el artículo 1156 permite demandar al que aparezca como propietario en el Registro Público, y el artículo 1157 dispone que la sentencia ejecutoria \"se inscribirá en el Registro Público y servirá de título de propiedad al poseedor.\" [Doc ID: 411eff43-dfa0-5afb-826d-08b29b6060ea] [Doc ID: 9fdb4299-6b90-5a04-b590-02174fb265a2]",
+  "docs": {
+   "411eff43-dfa0-5afb-826d-08b29b6060ea": {
+    "silo": "leyes_cdmx",
+    "origen": "Código Civil para el Distrito Federal",
+    "ref": "Artículo 1156",
+    "texto": "ARTICULO 1156.- El que hubiere poseído bienes inmuebles por el tiempo y con las condiciones exigidas por este Código para adquirirlos por prescripción, puede promover juicio contra el que aparezca como propietario de esos bienes en el Registro Público, a fin de que se declare que la prescripción se ha consumado y que ha adquirido, por ende, la propiedad."
+   },
+   "9fdb4299-6b90-5a04-b590-02174fb265a2": {
+    "silo": "leyes_cdmx",
+    "origen": "Código Civil para el Distrito Federal",
+    "ref": "Artículo 1157",
+    "texto": "ARTICULO 1157.- La sentencia ejecutoria que declare procedente la acción de prescripción, se inscribirá en el Registro Público y servirá de título de propidad (sic) al poseedor."
+   }
+  },
+  "esperado": {
+   "411eff43-dfa0-5afb-826d-08b29b6060ea": [
+    "verificada",
+    "articulo"
+   ],
+   "9fdb4299-6b90-5a04-b590-02174fb265a2": [
+    "verificada",
+    "literal"
+   ]
+  }
+ },
+ {
+  "nombre": "edomex_numeracion_con_punto",
+  "texto": "La validez de la compraventa de un vehículo entre particulares se analiza con el Código Civil del Estado de México. El artículo 7.598 establece:\n\n> \"El contrato de compraventa requiere para su validez la forma escrita.\" -- *Artículo 7.598, Código Civil del Estado de México* [Doc ID: 9183d30a-68dd-5e1b-9291-052692689e84]",
+  "docs": {
+   "9183d30a-68dd-5e1b-9291-052692689e84": {
+    "silo": "leyes_edomex",
+    "origen": "Código Civil del Estado de México",
+    "ref": "Artículo 7.598",
+    "texto": "Artículo 7.598.- El contrato de compraventa requiere para su validez la forma escrita.\nFormalidad de la compraventa de muebles"
+   }
+  },
+  "esperado": {
+   "9183d30a-68dd-5e1b-9291-052692689e84": [
+    "verificada",
+    "literal"
+   ]
+  }
+ },
+ {
+  "nombre": "articulo_distinto_lfpa",
+  "texto": "**11.** Produce la anulabilidad del acto administrativo, el cual conserva presunción de legitimidad y puede ser subsanado con efectos retroactivos.\nFundamento: Art. 3 de la Ley Federal de Procedimiento Administrativo, en relación con el régimen de nulidad y anulabilidad [Doc ID: f181d501-6acf-8cd0-bf58-9d3ee5794cab]",
+  "docs": {
+   "f181d501-6acf-8cd0-bf58-9d3ee5794cab": {
+    "silo": "leyes_federales",
+    "origen": "Ley Federal de Procedimiento Administrativo",
+    "ref": "Artículo 2.",
+    "texto": "[MATERIA: administrativo]\n[Ley Federal de Procedimiento Administrativo]\nArtículo 2.- Esta Ley, salvo por lo que toca al título tercero A, se aplicará supletoriamente a las diversas leyes administrativas. El Código Nacional de Procedimientos Civiles y Familiares se aplicará, a su vez, supletoriamente a esta Ley, en lo conducente.\nTITULO SEGUNDO\nDEL REGIMEN JURIDICO DE LOS ACTOS ADMINISTRATIVOS\nCAPITULO PRIMERO\nDEL ACTO ADMINISTRATIVO"
+   }
+  },
+  "esperado": {
+   "f181d501-6acf-8cd0-bf58-9d3ee5794cab": [
+    "otra",
+    "articulo_distinto"
+   ]
+  }
+ },
+ {
+  "nombre": "ley_distinta_slp",
+  "texto": "El derecho de las partes y sus autorizados para acceder a los autos y solicitar la expedición de copias certificadas se sustenta primordialmente en los artículos 69 y 118 del Código de Procedimientos Civiles para el Estado de San Luis Potosí:\n\n> \"ART. 69.- Para sacar copia o testimonio, con certificación del secretario del tribunal, de cualquier documento de los archivos o protocolos, se requiere decreto judicial que no se dictará sino con conocimiento de causa y audiencia de parte; y si no la hay, con la del Ministerio Público, procediéndose incidentalmente en caso de oposición.> Para la obtención de copia simple de cualquier documento que obre en el juicio, únicamente bastará que la parte interesada en este trámite, tenga reconocida su personalidad en los términos de los artículos, 107, y 118, del presente Ordenamiento, comparezca, y lo solicite de forma verbal, sin que tenga que existir decreto judicial respectivo.  \n> En ambos casos, se expedirán las copias a costa del solicitante, y así mismo, se dejará constancia en autos de su recepción.  \n> De igual modo y, previa autorización, se podrá hacer uso de las innovaciones tecnológicas que permitan de una manera más ágil a las partes, el acceso a las constancias que obran en el expediente o toca, mediante el uso de cámaras fotográficas, grabadoras, lectores ópticos u otro medio electrónico de reproducción portátil, para copiar o reproducir el contenido de las actuaciones o resoluciones que obran en ellos. Debiendo observarse, desde luego, lo previsto en la parte final del párrafo anterior. — *Art. 69, Código de Procedimientos Civiles para el Estado de San Luis Potosí* [Doc ID: dda63288-ff79-52a7-b122-8ff12af97931]",
+  "docs": {
+   "dda63288-ff79-52a7-b122-8ff12af97931": {
+    "silo": "leyes_san_luis_potosi",
+    "origen": "Ley de Justicia Administrativa del Estado de San Luis Potosí",
+    "ref": "Artículo 3",
+    "texto": "ARTICULO 3o.- El Tribunal de lo Contencioso Administrativo del Estado será competente para conocer y resolver de los siguientes asuntos:\nI. Las controversias de carácter administrativo y fiscal derivadas de actos o resoluciones definitivas, o que pongan fin a un procedimiento, suscitadas entre los particulares y las autoridades del Poder Ejecutivo Estatal, y de los municipios del Estado; así como de los organismos públicos descentralizados, estatales y municipales, cuando los mismos actúen como autoridades;\nII. Las impugnaciones que se promueven en contra de las resoluciones definitivas que dicten las autoridades mencionadas, en aplicación de la Ley de Responsabilidades de los Servidores Públicos del Estado y Municipios de San Luis Potosí; la Ley del Sistema de Seguridad Pública del Estado de San Luis Potosí, y demás ordenamientos aplicables en materia de responsabilidad administrativa;\nIII. Las resoluciones sobre indemnización en materia de responsabilidad patrimonial, emitidas por las dependencias, entidades y organismos descentralizados del Poder Ejecutivo Estatal, o de los municipios del Estado, o bien, el reclamo directo que sobre la misma promuevan los particulares en esa materia, y\nIV. Los demás que establezca esta Ley; aquéllos que le confieran otros ordenamientos; y los que le reconozca la Suprema Corte de Justicia de la Nación, a través de las resoluciones o tesis jurisprudenciales del Pleno, salas o tribunales colegiados."
+   }
+  },
+  "esperado": {
+   "dda63288-ff79-52a7-b122-8ff12af97931": [
+    "otra",
+    "ley_distinta"
+   ]
+  }
+ },
+ {
+  "nombre": "registro_distinto",
+  "texto": "La jurisprudencia de los tribunales colegiados ofrece apoyo directo. El criterio de registro 2019340 sostiene que, tratándose de un procedimiento de reconocimiento de la condición de refugiado, debe analizarse si existe una abierta dilación o paralización total del trámite, lo que es precisamente lo que aquí se reclama. [Doc ID: 3464f5b2-a445-5d28-8474-caa6c89ed843]",
+  "docs": {
+   "3464f5b2-a445-5d28-8474-caa6c89ed843": {
+    "silo": "jurisprudencia_nacional_v3",
+    "origen": "2027471_IX.2o.C.A.6 K (11a.)",
+    "ref": "SUSPENSIÓN DE OFICIO Y DE PLANO EN EL JUICIO DE AMPARO INDIRECTO. PROCEDE CUANDO SE RECLAMA LA OMISIÓN O NEGATIVA DE LA COMISIÓN MEXICANA DE AYUDA A REFUGIADOS (COMAR) DE TRAMITAR LA SOLICITUD DE RECONOCIMIENTO POR DERIVACIÓN DE LA CONDICIÓN DE REFUGIADO DE UN MENOR DE EDAD.",
+    "texto": "[TIPO: TESIS AISLADA] [MATERIA: Común] [INSTANCIA: Tribunales Colegiados de Circuito] [TESIS: IX.2o.C.A.6 K (11a.)] [REGISTRO: 2027471]\nSUSPENSIÓN DE OFICIO Y DE PLANO EN EL JUICIO DE AMPARO INDIRECTO. PROCEDE CUANDO SE RECLAMA LA OMISIÓN O NEGATIVA DE LA COMISIÓN MEXICANA DE AYUDA A REFUGIADOS (COMAR) DE TRAMITAR LA SOLICITUD DE RECONOCIMIENTO POR DERIVACIÓN DE LA CONDICIÓN DE REFUGIADO DE UN MENOR DE EDAD.\nHechos: Una persona extranjera, en su condición de refugiada en nuestro país, solicitó a la Comisión Mexicana de Ayuda a Refugiados (Comar) el reconocimiento por derivación de la misma condición para su hijo menor de edad con quien cohabita en familia y, ante la omisión de respuesta, promovió juicio de amparo indirecto. El Juez de Distrito negó la suspensión de oficio y de plano solicitada. Inconforme con esa determinación aquélla interpuso recurso de queja, al estimar que procede la medida cautelar para que su hijo no sea deportado o expulsado a su país de origen, pues ello les ocasionaría a ambos daños y perjuicios de imposible reparación.\n\nCriterio jurídico: Este Tribunal Colegiado de Circuito determina que en los juicios de amparo indirecto que se promuevan contra la omisión o negativa de tramitar la solicitud de reconocimiento por derivación de la condición de refugiado de un menor de edad extranjero que se encuentra en territorio nacional con su madre que ya tiene reconocida esa condición, procede conceder la suspensión de oficio y de plano para el efecto de salvaguardar los principios del interés superior del menor y de unidad familiar.\n\nJustificación: Lo anterior, porque las personas migrantes tienen una situación de vulnerabilidad propia, pues son un grupo con desventajas históricas, sobre todo las que tienen la condición de refugiadas, cuya decisión de migrar a otro territorio resulta forzada por las circunstancias de su país, lo que las ubica en los supuestos de afectación a que se refieren los artículos 22 de la Constitución General y 126 de la Ley de Amparo. En ese sentido, el procedimiento de reconocimiento por derivación de la condición de refugiado y las decisiones que en él se adopten pueden impactar directa o indirectamente en el infante y en su núcleo familiar si se le impone una medida de salida forzosa del territorio nacional, incluso, previamente a que el Estado resuelva el procedimiento referido. Por tanto, procede la suspensión de plano en el juicio de amparo, ya que los niños, niñas y adolescentes migrantes merecen especial atención de las autoridades y de las normas, debido a que están en una situación de vulnerabilidad mayor que la población en general. Así, la medida cautelar es acorde con los principios del interés superior de la niñez y de unidad familiar, como elementos inexcusables de los procedimientos migratorios iniciados por la madre, el padre o ambos, toda vez que así se aseguran adecuada y apropiadamente los derechos de la niñez y de la familia como elemento fundamental de la sociedad, pues el derecho internacional de los derechos humanos y el derecho internacional de los refugiados conceptúan a la familia como la unidad central encargada de la integración social primaria de la niñez y de la adolescencia; de ahí la obligación de los Estados y de la sociedad de preservar su integridad y subsistencia, asegurando su bienestar integral.\n\nSEGUNDO TRIBUNAL COLEGIADO EN MATERIAS CIVIL Y ADMINISTRATIVA DEL NOVENO CIRCUITO.",
+    "registro": "2027471",
+    "tesis_num": "IX.2o.C.A.6 K (11a.)"
+   }
+  },
+  "esperado": {
+   "3464f5b2-a445-5d28-8474-caa6c89ed843": [
+    "otra",
+    "registro_distinto"
+   ]
+  }
+ },
+ {
+  "nombre": "ley_reglamentaria_105",
+  "texto": "**Criterios de la Primera Sala en controversias constitucionales.** Son precedentes de la SCJN que no son jurisprudencia obligatoria en amparo, pero ilustran la ponderación. En el recurso de reclamación 313-2023-CA, la Primera Sala señaló que la suspensión de normas generales no puede otorgarse en términos absolutos, porque paralizaría sus efectos, salvo que se acredite, al menos indiciariamente, la transgresión de un derecho humano por su aplicación directa [Doc ID: b3ef49e4-867a-560f-9a0c-3f385df5ac55]. En el 85-2024-CA, la misma Sala sostuvo que la excepción no se actualiza por una mera incertidumbre jurídica [Doc ID: 62fb485c-6784-5c12-806b-b6216fe87b8d]. En el 30-2019-CA se concedió la suspensión porque el acto ponía en riesgo la autonomía de un órgano constitucional [Doc ID: ce5fef9c-f155-5b3c-84ca-7f2163aa80b4]. Los artículos 14 y 15 de la Ley Reglamentaria del artículo 105 constitucional fundan estos criterios: el primero prohíbe suspender normas generales en controversias, y el segundo enumera los supuestos en que la suspensión no puede concederse [Doc ID: 0cd171c0-01c7-6995-51ad-a266551a7eb6] [Doc ID: 6d4dc908-a78c-48dd-ff15-75a7f49f7b8f]",
+  "docs": {
+   "0cd171c0-01c7-6995-51ad-a266551a7eb6": {
+    "silo": "leyes_federales",
+    "origen": "Ley Reglamentaria de las Fracciones I y II del Artículo",
+    "ref": "Artículo 14.",
+    "texto": "[MATERIA: constitucional]\n[Ley Reglamentaria de las Fracciones I y II del Artículo 105 de la Constitución Política de los Estados Unidos Mexicanos | Título II\n\nDe las Controversias Constitucionales\n\nCapítulo I\n\nDe las partes | Capítulo II\n\nDe los incidentes\n\nSección I\n\nDe los incidentes en general\n\nARTICULO | Sección II\n\nDe la suspensión | De la suspensión]\nARTICULO 14. Tratándose de las controversias constitucionales, la ministra o el ministro instructor, de oficio o a petición de parte, podrá conceder la suspensión del acto que las motivare, hasta antes de que se dicte la sentencia definitiva. La suspensión se concederá con base en los elementos que sean proporcionados por las partes o recabados por la ministra o el ministro instructor en términos del artículo 35, en aquello que resulte aplicable.\nTratándose de controversias constitucionales planteadas respecto de normas generales, en ningún caso su admisión dará lugar a la suspensión de la norma cuestionada."
+   },
+   "6d4dc908-a78c-48dd-ff15-75a7f49f7b8f": {
+    "silo": "leyes_federales",
+    "origen": "Ley Reglamentaria de las Fracciones I y II del Artículo",
+    "ref": "Artículo 15.",
+    "texto": "[MATERIA: constitucional]\n[Ley Reglamentaria de las Fracciones I y II del Artículo 105 de la Constitución Política de los Estados Unidos Mexicanos | Título II\n\nDe las Controversias Constitucionales\n\nCapítulo I\n\nDe las partes | Capítulo II\n\nDe los incidentes\n\nSección I\n\nDe los incidentes en general\n\nARTICULO | Sección II\n\nDe la suspensión | De la suspensión]\nARTICULO 15. La suspensión no podrá concederse en los casos en que se pongan en peligro la seguridad o economía nacionales, las instituciones fundamentales del orden jurídico mexicano o pueda afectarse gravemente a la sociedad en una proporción mayor a los beneficios que con ella pudiera obtener la parte solicitante."
+   }
+  },
+  "esperado": {
+   "0cd171c0-01c7-6995-51ad-a266551a7eb6": [
+    "verificada",
+    "articulo"
+   ],
+   "6d4dc908-a78c-48dd-ff15-75a7f49f7b8f": [
+    "verificada",
+    "articulo"
+   ]
+  }
+ },
+ {
+  "nombre": "cuadernillo_coidh",
+  "texto": "El criterio constitucional e interamericano sobre tutela judicial efectiva exige que el recurso no sea meramente formal. La Corte Interamericana ha sostenido que el artículo 25.1 de la Convención Americana impone a los Estados la obligación de garantizar un recurso judicial efectivo contra actos violatorios de derechos fundamentales, y que esa garantía constituye uno de los pilares básicos del Estado de derecho. [Doc ID: bcc2a16f-d090-8c9c-9b0f-8a2aa809e483]",
+  "docs": {
+   "bcc2a16f-d090-8c9c-9b0f-8a2aa809e483": {
+    "silo": "bloque_constitucional",
+    "origen": "Cuadernillo de Jurisprudencia CoIDH No. 13: Protección Judicial",
+    "ref": "Corte IDH, Cuadernillo de Jurisprudencia No. 13: Protección Judicial",
+    "texto": "[TIPO: cuadernillo] [MATERIA: constitucional]\nEl artículo 25.1 de la Convención contempla la obligación de los Estados Partes de garantizar, a todas las personas bajo su jurisdicción, un recurso judicial efectivo contra actos violatorios de sus derechos fundamentales. La existencia de esta garantía “constituye uno de los pilares básicos, no sólo de la Convención Americana, sino del propio Estado de Derecho en una sociedad democrática”. Lo contrario, es decir, la inexistencia de tales recursos efectivos, coloca a una persona en estado de indefensión."
+   }
+  },
+  "esperado": {
+   "bcc2a16f-d090-8c9c-9b0f-8a2aa809e483": [
+    "no_verificable",
+    "sin_datos"
+   ]
+  }
+ },
+ {
+  "nombre": "ley_de_justicia_nayarit",
+  "texto": "La competencia está razonablemente planteada: el artículo 40, fracciones II, III, IV y VI, de la Ley Orgánica confiere a las Salas Unitarias competencia sobre omisiones municipales, actos relativos a contratos administrativos, cumplimiento de contratos de servicios y negativas fictas [Doc ID: 8a8ea755-09e5-5352-8c0f-bf72742a1091]; el artículo 109, fracciones II, III, V y VI, de la Ley de Justicia distingue justamente esas hipótesis [Doc ID: af12f2e8-850b-5445-a839-02070c86fa18]",
+  "docs": {
+   "af12f2e8-850b-5445-a839-02070c86fa18": {
+    "silo": "leyes_nayarit",
+    "origen": "Ley de Justicia y Procedimientos Administrativos del Estado de Nayarit",
+    "ref": "Artículo 109",
+    "texto": "ARTÍCULO 109.- Procede el juicio contencioso administrativo en contra de:\nI. Las resoluciones administrativas y fiscales que dicten, ordenen, ejecuten o traten de ejecutar las autoridades del Poder Ejecutivo del Estado, de los municipios y de los organismos descentralizados de carácter estatal o municipal, por violaciones cometidas en las mismas o durante el procedimiento administrativo; en este último caso, cuando trasciendan al sentido de las resoluciones;\nII. Los actos administrativos y fiscales que dicten, ordenen, ejecuten o traten de ejecutar las autoridades señaladas en la fracción anterior, así como sus omisiones que afecten derechos de particulares;\nIII. Los actos que dicten, ordenen, ejecuten o traten de ejecutar, de manera unilateral, las autoridades indicadas en la fracción I del presente artículo, respecto de contratos, convenios y otros acuerdos de voluntad que se hayan celebrado con los particulares en los renglones administrativo y fiscal;\nIV. Los actos administrativos y fiscales que se relacionen con la resolución afirmativa ficta en estas materias, que se configure por el silencio de las autoridades estatales o municipales para dar respuesta a las peticiones de los particulares, en términos de esta ley;\nV. Las resoluciones negativas fictas que se configuren por el silencio de las autoridades administrativas y fiscales de carácter estatal o municipal, para dar respuesta a las peticiones de los particulares conforme a las disposiciones de este ordenamiento;\n\nVI. Las omisiones de las autoridades señaladas en la fracción I del presente artículo, para dar respuesta a las peticiones de los particulares, una vez que hayan transcurrido por lo menos treinta días siguientes a su presentación;\nVII. Los reglamentos, decretos, circulares y demás disposiciones generales de naturaleza administrativa y fiscal que expidan las autoridades indicadas en la fracción I del presente artículo, sin que sea obligatorio o requisito previo para promover el juicio contencioso administrativo, tramitar cualquier otro medio de impugnación en contra de tales determinaciones;\nVIII. Las resoluciones que, al ser favorables a los particulares, causen una lesión a la hacienda pública del Estado o de los municipios, cuya invalidez se demande por las autoridades fiscales del Poder Ejecutivo del Estado, de los municipios o de los organismos descentralizados de carácter estatal o municipal;\nIX. Los actos que dicten, ordenen, ejecuten o traten de ejecutar, en exceso o en defecto de sus atribuciones las personas que se ostenten como autoridades administrativas o fiscales de carácter estatal o municipal;\nX. Las resoluciones definitivas que se dicten en aplicación de las Leyes de responsabilidades aplicables en la materia, con excepción de las relativas al juicio político y a la declaración de procedencia;\nXI. De los actos u omisiones que se ocasionen con motivo de la actividad administrativa irregular en los términos previstos por la Constitución Política del Estado Libre y Soberano de Nayarit y su ley reglamentaria en materia de responsabilidad patrimonial;\nXII. Las resoluciones que recaigan al recurso de inconformidad a que se refiere esta ley;\nXIII. Las resoluciones que recaigan a los recursos de revocación y de oposición al procedimiento administrativo de ejecución, previstos en el Código Fiscal del Estado;"
+   }
+  },
+  "esperado": {
+   "af12f2e8-850b-5445-a839-02070c86fa18": [
+    "verificada",
+    "articulo"
+   ]
+  }
+ },
+ {
+  "nombre": "fraccion_en_su_parte",
+  "texto": "La base es el artículo 107, fracción X, de la Constitución, que establece el análisis ponderado y la garantía para daños a terceros:\n\n> \"Los actos reclamados podrán ser objeto de suspensión en los casos y mediante las condiciones que determine la ley reglamentaria, para lo cual el órgano jurisdiccional de amparo, cuando la naturaleza del acto lo permita, deberá realizar un análisis ponderado de la apariencia del buen derecho y del interés social. Tratándose de juicios de amparo en los que se reclame la inconstitucionalidad de normas generales, en ningún caso la suspensión podrá concederse con efectos generales.\" -- *Artículo 107, fracción X, Constitución Política de los Estados Unidos Mexicanos* [Doc ID: 276edb6c-df1b-5a16-bb16-951be51e8998]",
+  "docs": {
+   "276edb6c-df1b-5a16-bb16-951be51e8998": {
+    "silo": "bloque_constitucional",
+    "origen": "Constitución Política de los Estados Unidos Mexicanos",
+    "ref": "Art. 107 CPEUM (parte 5)",
+    "texto": "Artículo 107 (continúa, parte 5 de 7)\nb) Cuando se trate de los casos comprendidos en las fracciones II y III del artículo 103 de esta Constitución.\nLa Suprema Corte de Justicia, de oficio o a petición fundada del correspondiente Tribunal Colegiado de Circuito, del Fiscal General de la República, en los asuntos en que el Ministerio Público de la Federación sea parte, o del Ejecutivo Federal, por conducto del Consejero Jurídico del Gobierno, podrá conocer de los amparos en revisión, que por su interés y trascendencia así lo ameriten.\n116 de 416 En los casos no previstos en los párrafos anteriores, conocerán de la revisión los tribunales colegiados de circuito y sus sentencias no admitirán recurso alguno;\nIX. En materia de amparo directo procede el recurso de revisión en contra de las sentencias que resuelvan sobre la constitucionalidad de normas generales, establezcan la interpretación directa de un precepto de esta Constitución u omitan decidir sobre tales cuestiones cuando hubieren sido planteadas, siempre que a juicio de la Suprema Corte de Justicia de la Nación el asunto revista un interés excepcional en materia constitucional o de derechos humanos. La materia del recurso se limitará a la decisión de las cuestiones propiamente constitucionales, sin poder comprender otras. En contra del auto que deseche el recurso no procederá medio de impugnación alguno;\nX. Los actos reclamados podrán ser objeto de suspensión en los casos y mediante las condiciones que determine la ley reglamentaria, para lo cual el órgano jurisdiccional de amparo, cuando la naturaleza del acto lo permita, deberá realizar un análisis ponderado de la apariencia del buen derecho y del interés social. Tratándose de juicios de amparo en los que se reclame la inconstitucionalidad de normas generales, en ningún caso la suspensión podrá concederse con efectos generales.\nDicha suspensión deberá otorgarse respecto de las sentencias definitivas en materia penal al comunicarse la promoción del amparo, y en las materias civil, mercantil y administrativa, mediante garantía que dé el quejoso para responder de los daños y perjuicios que tal suspensión pudiere ocasionar al tercero interesado. La suspensión quedará sin efecto si éste último da contragarantía para asegurar la reposición de las cosas al estado que guardaban si se concediese el amparo y a pagar los daños y perjuicios consiguientes;\nXI. La demanda de amparo directo se presentará ante la autoridad responsable, la cual decidirá sobre la suspensión. En los demás casos, la demanda se presentará ante los Juzgados de Distrito o los Tribunales Colegiados de Apelación los cuales resolverán sobre la suspensión, o ante los tribunales de las entidades federativas en los casos que la ley lo autorice;\nXII. La violación de las garantías de los artículos 16, en materia penal, 19 y 20 se reclamará ante el superior del tribunal que la cometa, o ante el Juzgado de Distrito o Tribunal Colegiado de Apelación que corresponda, pudiéndose recurrir, en uno y otro caso, las resoluciones que se pronuncien, en los términos prescritos por la fracción VIII.\nSi el Juzgado de Distrito o el Tribunal Colegiado de Apelación no residieren en el mismo lugar en que reside la autoridad responsable, la ley determinará el juzgado o tribunal ante el que se ha de presentar el escrito de amparo, el que podrá suspender provisionalmente el acto reclamado, en los casos y términos que la misma ley establezca."
+   }
+  },
+  "esperado": {
+   "276edb6c-df1b-5a16-bb16-951be51e8998": [
+    "verificada",
+    "literal"
+   ]
+  }
+ },
+ {
+  "nombre": "fraccion_fuera_de_la_parte",
+  "texto": "- **Juzgado de Distrito:** Conforme al artículo 107, fracción VII, de la Constitución, la demanda se presenta ante el Juez de Distrito bajo cuya jurisdicción se encuentre el lugar en que el acto se ejecute o deba ejecutarse:\n\n> \"[...] se interpondrá ante el Juez de Distrito bajo cuya jurisdicción se encuentre el lugar en que el acto reclamado se ejecute o trate de ejecutarse, y su tramitación se limitará al informe de la autoridad, a una audiencia [...]\" -- *Artículo 107, fracción VII, Constitución Política de los Estados Unidos Mexicanos* [Doc ID: 6e0a8a3f-2e1c-5f9a-8a55-41db111fb467]",
+  "docs": {
+   "6e0a8a3f-2e1c-5f9a-8a55-41db111fb467": {
+    "silo": "bloque_constitucional",
+    "origen": "Constitución Política de los Estados Unidos Mexicanos",
+    "ref": "Art. 107 CPEUM (parte 7)",
+    "texto": "Artículo 107 (continúa, parte 7 de 7)\nXVI. Si la autoridad incumple la sentencia que concedió el amparo, pero dicho incumplimiento es justificado, la Suprema Corte de Justicia de la Nación, de acuerdo con el procedimiento previsto por la ley reglamentaria, otorgará un plazo razonable para que proceda a su cumplimiento, plazo que podrá ampliarse a solicitud de la autoridad. Cuando sea injustificado o hubiera transcurrido el plazo sin que se hubiese cumplido, procederá a separar de su cargo al titular de la autoridad responsable y a consignarlo ante el Juez de Distrito. Las mismas providencias se tomarán respecto del superior jerárquico de la autoridad responsable si hubiese incurrido en responsabilidad, así como de los titulares que, habiendo ocupado con anterioridad el cargo de la autoridad responsable, hubieran incumplido la ejecutoria.\nSi concedido el amparo, se repitiera el acto reclamado, la Suprema Corte de Justicia de la Nación, de acuerdo con el procedimiento establecido por la ley reglamentaria, procederá a separar de su cargo al titular de la autoridad responsable, y dará vista al Ministerio Público Federal, salvo que no hubiera actuado dolosamente y deje sin efectos el acto repetido antes de que sea emitida la resolución de la Suprema Corte de Justicia de la Nación.\nEl cumplimiento sustituto de las sentencias de amparo podrá ser solicitado por el quejoso o decretado de oficio por el órgano jurisdiccional que hubiera emitido la sentencia de amparo, cuando la ejecución de la sentencia afecte a la sociedad en mayor proporción a los beneficios que pudiera obtener el quejoso o cuando por las circunstancias del caso, sea imposible o desproporcionadamente gravoso restituir la situación que imperaba antes de la violación. El incidente tendrá por efecto que la ejecutoria se dé por cumplida mediante el pago de daños y\n118 de 416 perjuicios al quejoso. Las partes en el juicio podrán acordar el cumplimiento sustituto mediante convenio sancionado ante el propio órgano jurisdiccional.\nNo podrá archivarse juicio de amparo alguno, sin que se haya cumplido la sentencia que concedió la protección constitucional;\nXVII. La autoridad responsable que desobedezca un auto de suspensión o que, ante tal medida, admita por mala fe o negligencia fianza o contrafianza que resulte ilusoria o insuficiente, será sancionada penalmente;\nXVIII. Se deroga.\nAdministrativas Graves o Hechos de Corrupción, y Patrimonial del Estado."
+   }
+  },
+  "esperado": {
+   "6e0a8a3f-2e1c-5f9a-8a55-41db111fb467": [
+    "parcial",
+    "fraccion"
+   ]
+  }
+ },
+ {
+  "nombre": "otro_fragmento_mismo_articulo",
+  "texto": "El mismo precepto contiene una presunción relevante para su caso:\n\n> \"También se presumirá legítima defensa cuando se trate de impedir o se impida la comisión de un delito a bordo de vehículos destinados al transporte público o privado...\" -- *Artículo 14, Código Penal para el Estado Libre y Soberano de Oaxaca* [Doc ID: c3749caf-2634-570e-bc2d-c6ccf10f2c82]",
+  "docs": {
+   "c3749caf-2634-570e-bc2d-c6ccf10f2c82": {
+    "silo": "leyes_oaxaca",
+    "origen": "Código Penal para el Estado Libre y Soberano de Oaxaca",
+    "ref": "Artículo 14",
+    "texto": "Artículo 14 (continúa, parte 2 de 2)\nIII. Estado de necesidad: Se obre por la necesidad de salvaguardar un bien jurídico propio o ajeno, de un peligro real, actual o inminente, no ocasionado dolosamente por el sujeto, lesionando otro bien de menor valor que el salvaguardado, siempre que el peligro no sea evitable por otros medios y el sujeto activo no tuviere el deber jurídico de afrontarlo;\nIV. Cumplimiento de un deber o ejercicio de un derecho: La acción o la omisión se realicen en cumplimiento de un deber jurídico o en ejercicio de un derecho, siempre que exista necesidad racional de la conducta empleada para cumplirlo o ejercerlo.\nC. Causas de inculpabilidad:\nI. Error de prohibición: Se realice la acción u omisión bajo un error invencible, respecto de la ilicitud de la conducta, ya sea porque el sujeto desconozca la existencia de la ley o el alcance de la misma o porque crea que está justificada su conducta.\n\nII. Estado de necesidad disculpante: Se obre por la necesidad de salvaguardar un bien jurídico propio o ajeno, de un peligro real, actual o inminente, no ocasionado dolosamente por el sujeto, lesionando otro bien de igual valor que el salvaguardado, siempre que el peligro no sea evitable por otros medios y el sujeto activo no tuviere el deber jurídico de afrontarlo;\nIII. Inimputabilidad y acción libre en su causa: Al momento de realizar el hecho típico, el agente no tenga la capacidad de comprender el carácter ilícito de aquél o de conducirse de acuerdo con esa comprensión, en virtud de padecer trastorno mental o desarrollo intelectual retardado, a no ser que el sujeto hubiese provocado su trastorno mental para en ese estado cometer el hecho, en cuyo caso responderá por el resultado típico producido en tal situación.\nCuando la capacidad a que se refiere el párrafo anterior se encuentre disminuida, se estará a lo dispuesto en este código.\nIV. Inexigibilidad de otra conducta: En atención a las circunstancias que concurren en la realización de una conducta ilícita, no sea racionalmente exigible al sujeto una conducta diversa a la que realizó, en virtud de no haberse podido conducir conforme a derecho."
+   },
+   "f5c45f93-ba1d-50a2-bf52-6bb3360ece98": {
+    "silo": "leyes_oaxaca",
+    "origen": "Código Penal para el Estado Libre y Soberano de Oaxaca",
+    "ref": "Artículo 14",
+    "texto": "14.- El delito se excluye cuando se actualice alguna causa de atipicidad, de justificación o de inculpabilidad.\nSon causas de atipicidad: la ausencia de voluntad o de conducta, la falta de alguno de los elementos que integran la descripción legal del delito, así como el error de tipo.\nSon causas de justificación: el consentimiento del titular del bien jurídico, la legítima defensa, el estado de necesidad, el ejercicio de un derecho y el cumplimiento de un deber.\nSon causas de inculpabilidad: el error de prohibición, el estado de necesidad disculpante, la inimputabilidad y la inexigibilidad de otra conducta.\nA. Causas de atipicidad:\nI. Ausencia de conducta: La actividad o la inactividad se realice sin intervención de la voluntad del sujeto activo o por caso fortuito;\nII. Falte alguno de los elementos que integran la descripción legal del delito de que se trate;\nIII. Error de tipo: Es aquel que recae sobre alguno de los elementos que integran la descripción legal del delito de que se trate. Para tales efectos, será causa de atipicidad el error de tipo invencible. De igual forma cuando se trate de error vencible y el delito no admita la comisión culposa.\nB. Causas de justificación:\nI. Consentimiento. Se actúe con el consentimiento del titular del bien jurídico afectado o del legitimado legalmente para otorgarlo, siempre y cuando se cumplan los siguientes requisitos:\na) Que se trate de un bien jurídico disponible;\n\nb) Que el titular del bien jurídico, o quien esté legitimado para consentir, tenga la capacidad jurídica para disponer libremente del bien; y,\nc) Que el consentimiento sea expreso o tácito y no medie algún vicio.\nSe presume que hay consentimiento, cuando el hecho se realiza en circunstancias tales que permitan suponer fundadamente que, de haberse consultado al titular del bien o a quien esté legitimado para consentir, éstos hubiesen otorgado el consentimiento;\nII. Legítima defensa: Se repela una agresión real, actual o inminente y sin derecho, en defensa de bienes jurídicos propios o ajenos, siempre que exista necesidad de la defensa, racionalidad de los medios empleados y no medie provocación dolosa suficiente e inmediata por parte del agredido o de su defensor.\nSe presumirá que concurren los requisitos de la legítima defensa, salvo prueba en contrario, respecto de aquél que cause un daño, a quien a través de la violencia, del escalamiento o por cualquier otro medio trate de penetrar sin derecho, a su hogar o sus dependencias, a los de su familia o los de cualquier persona que tenga el mismo deber de defender o al sitio donde se encuentren bienes jurídicos propios o ajenos de los que tenga la misma obligación; o bien, cuando lo encuentre en alguno de esos lugares, en circunstancias tales que revelen la posibilidad de una agresión;\nTambién se presumirá legítima defensa cuando se trate de impedir o se impida la comisión de un delito a bordo de vehículos destinados al transporte público o privado; así mismo, cuando se produzca un daño en contra de quien esté obstaculizando un camino o carretera con el objeto de cometer un delito; y en general cuando se actúe contra quién se encuentre en algún lugar y en circunstancias tales que revelen la probabilidad de una agresión;"
+   }
+  },
+  "esperado": {
+   "c3749caf-2634-570e-bc2d-c6ccf10f2c82": [
+    "verificada",
+    "literal"
+   ]
+  }
+ },
+ {
+  "nombre": "grupo_63_y_109",
+  "texto": "El proyecto incurre en falta de fundamentación y motivación al atribuir indistintamente a las fracciones V y VI del artículo 109 local la configuración de ambos actos por el mero transcurso de treinta días. Debe diferenciar la negativa ficta regulada por el artículo 63 de la omisión impugnable prevista en el artículo 109, fracción VI. [Doc ID: 524b3e55-59ac-5af6-9640-a9eb4c997691] [Doc ID: af12f2e8-850b-5445-a839-02070c86fa18]",
+  "docs": {
+   "524b3e55-59ac-5af6-9640-a9eb4c997691": {
+    "silo": "leyes_nayarit",
+    "origen": "Ley de Justicia y Procedimientos Administrativos del Estado de Nayarit",
+    "ref": "Artículo 63",
+    "texto": "ARTÍCULO 63.- En todos los casos en que no opere la resolución afirmativa ficta, el silencio de las autoridades en el plazo de treinta días posteriores a la presentación o recepción de la petición, se considerará como resolución negativa ficta, que significa decisión desfavorable para las solicitudes e intereses de los peticionarios, para efectos de su impugnación en el juicio contencioso administrativo."
+   },
+   "af12f2e8-850b-5445-a839-02070c86fa18": {
+    "silo": "leyes_nayarit",
+    "origen": "Ley de Justicia y Procedimientos Administrativos del Estado de Nayarit",
+    "ref": "Artículo 109",
+    "texto": "ARTÍCULO 109.- Procede el juicio contencioso administrativo en contra de:\nI. Las resoluciones administrativas y fiscales que dicten, ordenen, ejecuten o traten de ejecutar las autoridades del Poder Ejecutivo del Estado, de los municipios y de los organismos descentralizados de carácter estatal o municipal, por violaciones cometidas en las mismas o durante el procedimiento administrativo; en este último caso, cuando trasciendan al sentido de las resoluciones;\nII. Los actos administrativos y fiscales que dicten, ordenen, ejecuten o traten de ejecutar las autoridades señaladas en la fracción anterior, así como sus omisiones que afecten derechos de particulares;\nIII. Los actos que dicten, ordenen, ejecuten o traten de ejecutar, de manera unilateral, las autoridades indicadas en la fracción I del presente artículo, respecto de contratos, convenios y otros acuerdos de voluntad que se hayan celebrado con los particulares en los renglones administrativo y fiscal;\nIV. Los actos administrativos y fiscales que se relacionen con la resolución afirmativa ficta en estas materias, que se configure por el silencio de las autoridades estatales o municipales para dar respuesta a las peticiones de los particulares, en términos de esta ley;\nV. Las resoluciones negativas fictas que se configuren por el silencio de las autoridades administrativas y fiscales de carácter estatal o municipal, para dar respuesta a las peticiones de los particulares conforme a las disposiciones de este ordenamiento;\n\nVI. Las omisiones de las autoridades señaladas en la fracción I del presente artículo, para dar respuesta a las peticiones de los particulares, una vez que hayan transcurrido por lo menos treinta días siguientes a su presentación;\nVII. Los reglamentos, decretos, circulares y demás disposiciones generales de naturaleza administrativa y fiscal que expidan las autoridades indicadas en la fracción I del presente artículo, sin que sea obligatorio o requisito previo para promover el juicio contencioso administrativo, tramitar cualquier otro medio de impugnación en contra de tales determinaciones;\nVIII. Las resoluciones que, al ser favorables a los particulares, causen una lesión a la hacienda pública del Estado o de los municipios, cuya invalidez se demande por las autoridades fiscales del Poder Ejecutivo del Estado, de los municipios o de los organismos descentralizados de carácter estatal o municipal;\nIX. Los actos que dicten, ordenen, ejecuten o traten de ejecutar, en exceso o en defecto de sus atribuciones las personas que se ostenten como autoridades administrativas o fiscales de carácter estatal o municipal;\nX. Las resoluciones definitivas que se dicten en aplicación de las Leyes de responsabilidades aplicables en la materia, con excepción de las relativas al juicio político y a la declaración de procedencia;\nXI. De los actos u omisiones que se ocasionen con motivo de la actividad administrativa irregular en los términos previstos por la Constitución Política del Estado Libre y Soberano de Nayarit y su ley reglamentaria en materia de responsabilidad patrimonial;\nXII. Las resoluciones que recaigan al recurso de inconformidad a que se refiere esta ley;\nXIII. Las resoluciones que recaigan a los recursos de revocación y de oposición al procedimiento administrativo de ejecución, previstos en el Código Fiscal del Estado;"
+   }
+  },
+  "esperado": {
+   "524b3e55-59ac-5af6-9640-a9eb4c997691": [
+    "verificada",
+    "articulo"
+   ],
+   "af12f2e8-850b-5445-a839-02070c86fa18": [
+    "verificada",
+    "articulo"
+   ]
+  }
+ },
+ {
+  "nombre": "instancia_distinta",
+  "texto": "Los criterios de la Suprema Corte señalan que la participación del menor en el procedimiento debe prepararse mediante actos especiales que preserven su salud psicoemocional y su identidad [Doc ID: 045c5f0f-2b30-5d0a-b02a-53537263b1b9]",
+  "docs": {
+   "045c5f0f-2b30-5d0a-b02a-53537263b1b9": {
+    "silo": "jurisprudencia_nacional_v3",
+    "origen": "2004524_XIX.1o.A.C.5 C (10a.)",
+    "ref": "MENORES DE EDAD. SU PARTICIPACIÓN EN EL PROCEDIMIENTO JUDICIAL DEBE PREPARARSE PREVIAMENTE MEDIANTE ACTOS ESPECIALES QUE PRESERVEN SU SALUD PSÍCO-EMOCIONAL, ASÍ COMO SU IDENTIDAD (IMPLEMENTACIÓN DEL PROTOCOLO DE ACTUACIÓN PARA QUIENES IMPARTEN JUSTICIA EN CASOS QUE AFECTEN A NIÑOS, NIÑAS Y ADOLESCENTES EXPEDIDO POR LA SUPREMA CORTE DE JUSTICIA DE LA NACIÓN).",
+    "texto": "[TIPO: TESIS AISLADA] [MATERIA: Constitucional, Civil] [INSTANCIA: Tribunales Colegiados de Circuito] [TESIS: XIX.1o.A.C.5 C (10a.)] [REGISTRO: 2004524]\nMENORES DE EDAD. SU PARTICIPACIÓN EN EL PROCEDIMIENTO JUDICIAL DEBE PREPARARSE PREVIAMENTE MEDIANTE ACTOS ESPECIALES QUE PRESERVEN SU SALUD PSÍCO-EMOCIONAL, ASÍ COMO SU IDENTIDAD (IMPLEMENTACIÓN DEL PROTOCOLO DE ACTUACIÓN PARA QUIENES IMPARTEN JUSTICIA EN CASOS QUE AFECTEN A NIÑOS, NIÑAS Y ADOLESCENTES EXPEDIDO POR LA SUPREMA CORTE DE JUSTICIA DE LA NACIÓN).\nSegún se advierte del mencionado protocolo, el derecho de participación del niño no debe conceptuarse como una mera citación para que declare libremente sobre determinados hechos o temas, sino que esa participación debe estar previamente preparada y diseñada no sólo en cuanto al punto sobre el que se pretende que el niño deponga sino, además, respecto de la asistencia profesional anterior a la cita judicial, en la que se le explique por un especialista neutral a las partes la razón de su próxima intervención, el contenido y su posible duración, la libertad de que goza tanto para declarar como para no hacerlo y las consecuencias posibles de su participación. Esa preparación que, además, debe acreditarse, es necesaria para propiciar que el infante quede lo más protegido posible en su condición psíquica y emocional, y prepararlo para enfrentar un ambiente regularmente cargado de la tensión propia de las contiendas judiciales en que los adultos -partes adversas- despliegan su ataque o defensa de forma directa ante el juzgador. Por otro lado, en el auto que requiera de cualquier modo la participación personal de un niño en el proceso judicial, debe definirse, previamente, el lugar específico en que aguardará mientras no se desahogue la diligencia a que haya sido invitado, el cual no podrá ser un pasillo de tránsito común de personas, sala o recinto abierto al acceso público, a fin de evitar la revelación de su fisonomía e identidad, ni someterlo a un esfuerzo físico (como permanecer parado el lapso de espera). Aunado a lo anterior, es necesario que tales lineamientos y condiciones consten en el mismo auto en que se invite a un menor de edad a acudir ante el Juez, a fin de tener certeza de que se adoptarán por decreto judicial tales medidas y, además, para estar en posibilidad de verificar si las que considera aplicables, efectivamente son todas las necesarias y conducentes.\n\nPRIMER TRIBUNAL COLEGIADO EN MATERIAS ADMINISTRATIVA Y CIVIL DEL DÉCIMO NOVENO CIRCUITO.",
+    "registro": "2004524",
+    "tesis_num": "XIX.1o.A.C.5 C (10a.)"
+   }
+  },
+  "esperado": {
+   "045c5f0f-2b30-5d0a-b02a-53537263b1b9": [
+    "parcial",
+    "instancia"
+   ]
+  }
+ },
+ {
+  "nombre": "cita_parcial_tesis",
+  "texto": "El fundamento de esta tutela se encuentra en el artículo 28 de la Constitución Política de los Estados Unidos Mexicanos, cuyo párrafo tercero dispone que «La ley protegerá a los consumidores y propiciará su organización para el mejor cuidado de sus intereses» [Doc ID: 82046db8-7271-57eb-ac4c-e08dd470afbd]. Esa directriz constitucional se articula con el artículo 1o. constitucional, que obliga a todas las autoridades a promover, respetar, proteger y garantizar los derechos humanos [Doc ID: 01095b58-94eb-5466-9bf9-2ed4e1eafd25], de modo que la protección del consumidor se inscribe en el marco de los derechos fundamentales. La Primera Sala de la Suprema Corte ha reconocido que «la protección de los intereses del consumidor es un derecho fundamental» que se proyecta a todas las vertientes jurídicas de las relaciones de consumo [Doc ID: 5b4591e2-9052-5236-8754-8e35b9363f82]",
+  "docs": {
+   "5b4591e2-9052-5236-8754-8e35b9363f82": {
+    "silo": "jurisprudencia_nacional_v3",
+    "origen": "2018629_1a. CCCXIII/2018 (10a.)",
+    "ref": "DERECHO FUNDAMENTAL A LA PROTECCIÓN DE LOS INTERESES DEL CONSUMIDOR. SU ALCANCE SE PROYECTA A TODAS LAS VERTIENTES JURÍDICAS QUE ENMARCAN LAS RELACIONES DE CONSUMO.",
+    "texto": "[TIPO: TESIS AISLADA] [MATERIA: Constitucional, Administrativa] [INSTANCIA: Primera Sala] [TESIS: 1a. CCCXIII/2018 (10a.)] [REGISTRO: 2018629]\nDERECHO FUNDAMENTAL A LA PROTECCIÓN DE LOS INTERESES DEL CONSUMIDOR. SU ALCANCE SE PROYECTA A TODAS LAS VERTIENTES JURÍDICAS QUE ENMARCAN LAS RELACIONES DE CONSUMO.\nEn relación con el contenido y alcance del derecho fundamental a la protección de los intereses del consumidor, reconocido por el artículo 28, párrafo tercero, de la Constitución Política de los Estados Unidos Mexicanos, la Suprema Corte de Justicia de la Nación ha señalado que su objeto es contrarrestar las diferencias asimétricas que puedan presentarse entre las partes de una relación de consumo, y procurar que en las relaciones entre consumidores y proveedores exista equidad, transparencia y seguridad jurídica. Ahora bien, dicho imperativo debe operar como un principio protector aplicable en su óptimo alcance a todas las vertientes jurídicas que enmarcan las relaciones de consumo; es decir, que incluye la vertiente administrativa (en la que es particularmente importante la función que desempeña la Procuraduría Federal del Consumidor); pero además, incluye otras vertientes como son la civil y la mercantil, ya que las relaciones de consumo se sirven de instrumentos normativos e instituciones jurídicas de naturaleza civil y/o mercantil para adoptar una estructura e identidad jurídicas, pero siempre quedan sometidas (en mayor o menor medida) al régimen especial de protección al consumidor que la Constitución establece para ese tipo especial de relación derivada del acto de consumo y del rol de consumidor.",
+    "registro": "2018629",
+    "tesis_num": "1a. CCCXIII/2018 (10a.)"
+   }
+  },
+  "esperado": {
+   "5b4591e2-9052-5236-8754-8e35b9363f82": [
+    "parcial",
+    "cita_parcial"
+   ]
+  }
+ },
+ {
+  "nombre": "ficha_de_sentencia",
+  "texto": "En el precedente de la Primera Sala que trata la suspensión con efectos de tutela anticipada, la Corte sostuvo que:\n\n> \"Para conceder la suspensión provisional en el juicio de amparo, el juzgador debe realizar un análisis simultáneo...\" -- *SCJN · Primera Sala · 146-2019 · Establece_criterio* [Doc ID: f866565c-72a6-5982-932a-ea7033d03ba4]",
+  "docs": {
+   "f866565c-72a6-5982-932a-ea7033d03ba4": {
+    "silo": "sentencias_scjn_holdings",
+    "origen": "Primera Sala — Contradicción De Criterios (Antes Contradicción De — constitucional",
+    "ref": "SCJN · Primera Sala · 146-2019 · Establece_criterio",
+    "texto": "Conforme a la Constitución y a la Ley de Amparo vigente, cuando el quejoso alega tener interés jurídico, la acreditación de daños y/o perjuicios de difícil reparación con motivo de la ejecución del acto reclamado no es un requisito para que se otorgue la suspensión. El órgano jurisdiccional debe realizar un análisis ponderado de la apariencia del buen derecho, la no afectación del interés social y la no contravención de disposiciones de orden público, reconociendo que la suspensión puede tener efectos conservativos o de tutela anticipada, restableciendo provisionalmente al quejoso en el goce del derecho violado, siempre que sea jurídica y materialmente posible."
+   }
+  },
+  "esperado": {
+   "f866565c-72a6-5982-932a-ea7033d03ba4": [
+    "no_verificable",
+    "fuera_del_fragmento"
+   ]
+  }
+ },
+ {
+  "nombre": "ley_organica_invocada",
+  "texto": "Asimismo, las facultades conferidas a los agentes del Ministerio Público de la Federación para promover el desahogo de soluciones alternas en términos del artículo 40, fracción XXVI, de la Ley de la Fiscalía General de la República [Doc ID: 82bfa052-dcea-cf52-706c-7d30ff05a1b3], correlacionadas con la competencia de este Órgano Especializado, prevista en el artículo 15 de la ley orgánica invocada [Doc ID: 58a4b158-e7bd-4005-2b15-2421bf170580]",
+  "docs": {
+   "58a4b158-e7bd-4005-2b15-2421bf170580": {
+    "silo": "leyes_federales",
+    "origen": "Ley de la Fiscalía General de la República",
+    "ref": "Artículo 15.",
+    "texto": "[Ley de la Fiscalía General de la República | TÍTULO II | CAPÍTULO II\n\nESTRUCTURA DE LA FISCALÍA GENERAL | ESTRUCTURA ORGÁNICA]\nArtículo 15. El Órgano Especializado de Mecanismos Alternativos de Solución de Controversias, será el responsable de la aplicación de los principios, bases, requisitos y condiciones para la aplicación de los mecanismos alternativos de solución de controversias en materia penal en los términos de la Ley Nacional de Mecanismos Alternativos de Solución de Controversias en Materia Penal, así como de las facultades que se prevean en el Estatuto orgánico."
+   }
+  },
+  "esperado": {
+   "58a4b158-e7bd-4005-2b15-2421bf170580": [
+    "verificada",
+    "articulo"
+   ]
+  }
+ },
+ {
+  "nombre": "comillas_de_otra_oracion",
+  "texto": "**Derecho de petición.** El artículo 8 constitucional dispone: «A toda petición deberá recaer un acuerdo escrito de la autoridad a quien se haya dirigido, la cual tiene obligación de hacerlo conocer en breve término al peticionario.» El criterio orientador que interpreta ese plazo a partir del concepto de plazo razonable (I.1o.A.E.63 A (10a.)) puede citarse como referencia. [Doc ID: f5b14887-3f39-5833-b345-968d9814eae3]",
+  "docs": {
+   "f5b14887-3f39-5833-b345-968d9814eae3": {
+    "silo": "jurisprudencia_nacional_v3",
+    "origen": "2009511_I.1o.A.E.63 A (10a.)",
+    "ref": "DERECHO FUNDAMENTAL DE PETICIÓN. PARA DETERMINAR SU ALCANCE Y CONTENIDO, PUEDE ATENDERSE AL CONCEPTO DE \"PLAZO RAZONABLE\" DESARROLLADO POR LA CORTE INTERAMERICANA DE DERECHOS HUMANOS, EN APLICACIÓN DEL PRINCIPIO DE PROGRESIVIDAD.",
+    "texto": "[TIPO: TESIS AISLADA] [MATERIA: Constitucional, Administrativa] [INSTANCIA: Tribunales Colegiados de Circuito] [TESIS: I.1o.A.E.63 A (10a.)] [REGISTRO: 2009511]\nDERECHO FUNDAMENTAL DE PETICIÓN. PARA DETERMINAR SU ALCANCE Y CONTENIDO, PUEDE ATENDERSE AL CONCEPTO DE \"PLAZO RAZONABLE\" DESARROLLADO POR LA CORTE INTERAMERICANA DE DERECHOS HUMANOS, EN APLICACIÓN DEL PRINCIPIO DE PROGRESIVIDAD.\nEn la tesis 1a. CDV/2014 (10a.), publicada en el Semanario Judicial de la Federación del viernes 21 de noviembre de 2014 a las 9:20 horas y en la Gaceta del Semanario Judicial de la Federación, Décima Época, Libro 12, Tomo I, noviembre de 2014, página 714, de título y subtítulo: \"DERECHOS HUMANOS. SU CONTENIDO NO SE LIMITA AL TEXTO EXPRESO DE LA NORMA QUE LO PREVÉ, SINO QUE SE EXTIENDE A LA INTERPRETACIÓN QUE LOS ÓRGANOS AUTORIZADOS HAGAN AL RESPECTO.\", la Primera Sala de la Suprema Corte de Justicia de la Nación sostuvo el criterio consistente en que el contenido de los derechos humanos no se limita al texto expreso de las normas que los reconocen, sino que se robustece con la interpretación evolutiva o progresiva que al respecto realicen tanto los tribunales de constitucionalidad nacionales, como los organismos internacionales autorizados en la materia. Así, en nuestro sistema jurídico, el derecho fundamental de petición se reconoce en el artículo 8o. de la Constitución Política de los Estados Unidos Mexicanos, cuyo texto no dispone un plazo determinado para que las autoridades den respuesta a las solicitudes formuladas por los gobernados, pues su segundo párrafo se limita a señalar que el acuerdo recaído a la petición deberá hacerse del conocimiento del solicitante en \"breve término\", sin que establezca un referente temporal concreto. Ante esa indefinición, en aplicación del principio de progresividad previsto en el artículo 1o., párrafo tercero, de la Constitución Federal, válidamente puede atenderse al concepto de \"plazo razonable\" desarrollado por la Corte Interamericana de Derechos Humanos a partir de los artículos 7, numeral 5 y 8, numeral 1, de la Convención Americana sobre Derechos Humanos, con la finalidad de determinar el alcance y contenido del derecho mencionado.\n\nPRIMER TRIBUNAL COLEGIADO DE CIRCUITO EN MATERIA ADMINISTRATIVA ESPECIALIZADO EN COMPETENCIA ECONÓMICA, RADIODIFUSIÓN Y TELECOMUNICACIONES, CON RESIDENCIA EN EL DISTRITO FEDERAL Y JURISDICCIÓN EN TODA LA REPÚBLICA.",
+    "registro": "2009511",
+    "tesis_num": "I.1o.A.E.63 A (10a.)"
+   }
+  },
+  "esperado": {
+   "f5b14887-3f39-5833-b345-968d9814eae3": [
+    "verificada",
+    "tesis"
+   ]
+  }
+ },
+ {
+  "nombre": "fraccion_ii_lfpca",
+  "texto": "> La resolución impugnada se emitió sin fundamentación de la competencia de la autoridad. La omisión es un vicio formal que afecta las defensas del particular, pues le impide conocer el marco de atribuciones con que actuó la autoridad y, en consecuencia, controvertirlo. Conforme al artículo 51, fracción II, de la Ley Federal de Procedimiento Contencioso Administrativo, la omisión de requisitos formales constituye causal de ilegalidad cuando afecta las defensas del particular y trasciende al sentido de la resolución [Doc ID: 8b539aad-6a16-2b33-e37c-3a1082abd653]",
+  "docs": {
+   "8b539aad-6a16-2b33-e37c-3a1082abd653": {
+    "silo": "procesal_federal",
+    "origen": "Ley Federal de Procedimiento Contencioso Administrativo",
+    "ref": "Artículo 51.",
+    "texto": "[Ley Federal de Procedimiento Contencioso Administrativo | TÍTULO II | CAPÍTULO VIII\n\nDe la Sentencia | De la Substanciación y Resolución del Juicio]\nARTÍCULO 51.- Se declarará que una resolución administrativa es ilegal cuando se demuestre alguna de las siguientes causales:\nI. Incompetencia de la persona funcionaria que la haya dictado, ordenado o tramitado el procedimiento del que deriva dicha resolución.\nII. Omisión de los requisitos formales exigidos por las leyes, siempre que afecte las defensas de la persona particular y trascienda al sentido de la resolución impugnada, inclusive la ausencia de fundamentación o motivación, en su caso.\nIII. Vicios del procedimiento siempre que afecten las defensas de la persona particular y trasciendan\nal sentido de la resolución impugnada.\nIV.  Si los hechos que la motivaron no se realizaron, fueron distintos o se apreciaron en forma\nequivocada, o bien si se dictó en contravención de las disposiciones aplicadas o dejó de aplicar las debidas, en cuanto al fondo del asunto.\nV.  Cuando la resolución administrativa dictada en ejercicio de facultades discrecionales no\ncorresponda a los fines para los cuales la ley confiera dichas facultades.\nPara los efectos de lo dispuesto por las fracciones II y III del presente artículo, se considera que no afectan las defensas de la persona particular ni trascienden al sentido de la resolución impugnada, entre otros, los vicios siguientes:\na) Cuando en un citatorio no se haga mención que es para recibir una orden de visita domiciliaria, siempre que ésta se inicie con la persona destinataria de la orden.\nb) Cuando en un citatorio no se haga constar en forma circunstanciada la forma en que la notificadora o el notificador se cercioró que se encontraba en el domicilio correcto, siempre que la diligencia se haya efectuado en el domicilio indicado en el documento que deba notificarse.\nc) Cuando en la entrega del citatorio se hayan cometido vicios de procedimiento, siempre que la diligencia prevista en dicho citatorio se haya entendido directamente con la persona interesada o con su representante legal.\nd) Cuando existan irregularidades en los citatorios, en las notificaciones de requerimientos de solicitudes de datos, informes o documentos, o en los propios requerimientos, siempre y cuando la persona particular desahogue los mismos, exhibiendo oportunamente la información y documentación solicitados.\ne) Cuando no se dé a conocer a la contribuyente o el contribuyente visitado el resultado de una compulsa a terceras personas, si la resolución impugnada no se sustenta en dichos resultados.\nf) Cuando no se valore alguna prueba para acreditar los hechos asentados en el oficio de observaciones o en la última acta parcial, siempre que dicha prueba no sea idónea para dichos efectos.\nEl Tribunal podrá hacer valer de oficio, por ser de orden público, la incompetencia de la autoridad para dictar la resolución impugnada o para ordenar o tramitar el procedimiento del que derive y la ausencia total de fundamentación o motivación en dicha resolución.\nCuando resulte fundada la incompetencia de la autoridad y además existan agravios encaminados a controvertir el fondo del asunto, el Tribunal deberá analizarlos y si alguno de ellos resulta fundado, con base en el principio de mayor beneficio, procederá a resolver el fondo de la cuestión efectivamente planteada por la persona actora.\nLos órganos arbitrales y de otra naturaleza, derivados de mecanismos alternativos de solución de controversias en materia de prácticas desleales, contenidos en tratados y convenios internacionales de los que México sea parte, no podrán revisar de oficio las causales a que se refiere este artículo."
+   }
+  },
+  "esperado": {
+   "8b539aad-6a16-2b33-e37c-3a1082abd653": [
+    "verificada",
+    "articulo"
+   ]
+  }
+ },
+ {
+  "nombre": "articulo_75_amparo",
+  "texto": "También solicito que se remitan las constancias completas y no únicamente extractos, pues el artículo 75 de la Ley de Amparo establece que el acto reclamado debe apreciarse tal como aparezca probado ante la autoridad responsable y ordena recabar oficiosamente las actuaciones necesarias para resolver. [Doc ID: 61e59911-1e27-de60-0154-50fb0415a226]",
+  "docs": {
+   "61e59911-1e27-de60-0154-50fb0415a226": {
+    "silo": "leyes_federales",
+    "origen": "Ley de Amparo",
+    "ref": "Artículo 75.",
+    "texto": "[Ley de Amparo | TÍTULO PRIMERO | CAPÍTULO X\n\nSentencias | Reglas Generales]\nArtículo 75. En las sentencias que se dicten en los juicios de amparo el acto reclamado se apreciará tal y como aparezca probado ante la autoridad responsable. No se admitirán ni se tomarán en consideración las pruebas que no se hubiesen rendido ante dicha autoridad.\nNo obstante lo dispuesto en el párrafo anterior, en el amparo indirecto la persona quejosa podrá ofrecer pruebas cuando no hubiere tenido oportunidad de hacerlo ante la autoridad responsable. Adicionalmente, en materia penal, el juez o jueza de distrito deberá cerciorarse de que este ofrecimiento en el amparo no implique una violación a la oralidad o a los principios que rigen en el proceso penal acusatorio.\nEl Órgano jurisdiccional deberá recabar oficiosamente las pruebas rendidas ante la responsable y las actuaciones que estime necesarias para la resolución del asunto. En materia penal, se estará a lo dispuesto en la última parte del párrafo anterior.\nAdemás, cuando se reclamen actos que tengan o puedan tener como consecuencia privar de la propiedad o de la posesión y disfrute de sus tierras, aguas, pastos y montes a los ejidos o a los núcleos de población que de hecho o por derecho guarden el estado comunal, o a las personas ejidatarias o comuneras, deberán recabarse de oficio todas aquellas pruebas que puedan beneficiar a las entidades o individuos mencionados y acordarse las diligencias que se estimen necesarias para precisar sus derechos agrarios, así como la naturaleza y efectos de los actos reclamados."
+   }
+  },
+  "esperado": {
+   "61e59911-1e27-de60-0154-50fb0415a226": [
+    "verificada",
+    "articulo"
+   ]
+  }
+ },
+ {
+  "nombre": "ley_sin_articulo",
+  "texto": "Por tanto, no procede desechar la queja por falta de legitimación de la autoridad recurrente. Sin embargo, esa legitimación sólo alcanza para cuestionar los efectos cautelares que le imponen deberes directos de abstención, recepción, tramitación o resolución dentro de su ámbito funcional, así como la posible afectación administrativa derivada de su cumplimiento. En cambio, devienen inoperantes los argumentos mediante los cuales pretende defender el sustento orgánico, la competencia emisora o la validez jurídica intrínseca del Acuerdo ACDO.AS2.HCT.101026/302.P.DG, pues tales aspectos corresponden al Consejo Técnico, órgano de gobierno y representante legal del Instituto, al que la Ley del Seguro Social atribuye, entre otras facultades, resolver sobre las operaciones institucionales y aprobar las bases para la incorporación voluntaria al régimen obligatorio [Doc ID: 1f4b0b54-9d84-07c4-b0c8-99134208d2b9] [Doc ID: 17994ae4-2563-63d8-33c7-874c6a0cc265]",
+  "docs": {
+   "1f4b0b54-9d84-07c4-b0c8-99134208d2b9": {
+    "silo": "leyes_federales",
+    "origen": "Ley del Seguro Social",
+    "ref": "Artículo 263.",
+    "texto": "[Ley del Seguro Social | TITULO C | CAPITULO III\n\nDEL CONSEJO TECNICO | DEL CONSEJO TECNICO]\nArtículo 263. El Consejo Técnico es el órgano de gobierno, representante legal y el administrador del Instituto y estará integrado hasta por doce miembros, correspondiendo designar cuatro de ellos a los representantes patronales en la Asamblea General, cuatro a los representantes de los trabajadores y cuatro a los representantes del Estado, con sus respectivos suplentes y el Ejecutivo Federal cuando lo estime conveniente, podrá disminuir a la mitad la representación estatal.\nEl Secretario de Hacienda y Crédito Público, el Secretario de Salud, el Secretario del Trabajo y Previsión Social y el Director General, serán Consejeros del Estado, sin perjuicio de lo establecido por el párrafo anterior. El Director General presidirá siempre el Consejo Técnico.\nCuando deba renovarse el Consejo Técnico, los sectores representativos del Estado, de los patrones y de los trabajadores propondrán miembros propietarios y suplentes para los cargos de Consejero. La designación será hecha por la Asamblea General en los términos que fije el reglamento respectivo.\nLos Consejeros así electos durarán en su cargo seis años, pudiendo ser reelectos.\nLa designación será revocable, siempre que la pidan los miembros del sector que hubiese propuesto al Consejero de que se trate o por causas justificadas para ello. En todo caso, el acuerdo definitivo corresponde a la Asamblea General, la que resolverá lo conducente en los términos del reglamento, mediante procedimientos en que se oiga en defensa al Consejero cuya remoción se solicite.\nLos Consejeros representantes patronales y de los trabajadores, recibirán los emolumentos y prestaciones que al efecto determinen los consejeros representantes del estado, a propuesta del Director General, sin que ello les otorgue el carácter de trabajadores, asegurados, derechohabientes del Instituto ni algún otro derecho adicional.\nLos integrantes del Consejo Técnico deberán abstenerse de promover o participar directa o indirectamente, a título personal, en la atención de solicitudes, planteamientos o recursos que patrones o derechohabientes planteen ante el Instituto. El Consejo Técnico emitirá lineamientos sobre los cuales sus integrantes podrán ejercer funciones de representación y gestoría ante el Instituto, respecto de los sectores y organizaciones a que representen, a fin de evitar conflictos de interés.\nLo dispuesto en los dos párrafos anteriores será también aplicable a los integrantes de la Comisión de Vigilancia a que se refiere el Capítulo IV del Título Cuarto de esta Ley, así como a cualquier órgano de carácter tripartita ya integrado o que se integre en el futuro en el Instituto."
+   },
+   "17994ae4-2563-63d8-33c7-874c6a0cc265": {
+    "silo": "leyes_federales",
+    "origen": "Ley del Seguro Social",
+    "ref": "Artículo 264.",
+    "texto": "[Ley del Seguro Social | TITULO C | CAPITULO III\n\nDEL CONSEJO TECNICO | DEL CONSEJO TECNICO]\nArtículo 264. El Consejo Técnico tendrá las atribuciones siguientes;\nI. Decidir sobre las inversiones de las reservas y demás recursos del Instituto, con sujeción a lo previsto en esta Ley y sus reglamentos, excepto los provenientes del seguro de retiro, cesantía en edad avanzada y vejez;\nII. Vigilar y promover el equilibrio financiero de todos los ramos de aseguramiento comprendidos en esta Ley;\nIII. Resolver sobre las operaciones del Instituto, exceptuando aquellas que por su importancia ameriten acuerdo expreso de la Asamblea General, de conformidad con lo que al respecto determine esta Ley y el reglamento;\nIV. Aprobar la estructura orgánica básica del Instituto, a efecto de proponerla al Ejecutivo Federal para su consideración en el Reglamento Interior del mismo, que al efecto emita, así como la estructura ocupacional correspondiente y sus modificaciones, los niveles salariales, las prestaciones y los estímulos de desempeño de los trabajadores de confianza a que se refiere el artículo 256 de esta Ley, los que se determinarán conforme a los tabuladores que al efecto expida la Secretaría de Hacienda y Crédito Público, sin perjuicio de los derechos de los trabajadores de base, conforme a un sistema de valuación de puestos;\nV. Convocar a Asamblea General ordinaria o extraordinaria;\nVI. Discutir y aprobar el proyecto de presupuesto de ingresos y egresos del Instituto que someta a su consideración el Director General, así como autorizar adecuaciones al presupuesto aprobado;\nVII. Autorizar la celebración de convenios relativos al pago de cuotas, pudiendo delegar esta facultad, a las unidades administrativas que señale el Reglamento Interior, así como emitir las disposiciones de carácter general sobre reversión de cuotas para los seguros que expresamente establece esta Ley y las correspondientes a la prestación indirecta de servicios;\nVIII. Conceder, rechazar y modificar las pensiones, que conforme a esta Ley le corresponde otorgar al Instituto, pudiendo delegar estas facultades a las dependencias competentes;\nIX. Nombrar y remover a los trabajadores de confianza a que se refiere el artículo 256 de esta Ley, que ocupen el nivel jerárquico inmediato inferior al Director General del Instituto;\nX. Aprobar las bases para la celebración de convenios de incorporación voluntaria al régimen obligatorio;\nXI. Discutir, y en su caso, aprobar el programa de actividades que someta a su consideración el Director General;\nXII. Aprobar las bases para el establecimiento, organización y funcionamiento de un sistema de profesionalización y desarrollo de los trabajadores clasificados como de confianza \"A\" en el contrato colectivo de trabajo.\nAsimismo, establecer, en su caso, de común acuerdo con el sindicato de los trabajadores los términos en que ese sistema podrá hacerse extensivo a los trabajadores clasificados como de base y de confianza \"B\" en el contrato colectivo de trabajo y a la aplicación de los reglamentos derivados del mismo.\nXIII. Conceder a derechohabientes del régimen, en casos excepcionales y previo el estudio socioeconómico respectivo, el disfrute de prestaciones médicas y económicas previstas por esta Ley, cuando no esté plenamente cumplido algún requisito legal y el otorgamiento del beneficio sea evidentemente justo o equitativo;\nXIV. Conocer y resolver de oficio o a petición del Director General, aquellos asuntos que por su importancia, trascendencia o características especiales así lo ameriten;\nXV. Establecer las condiciones de aseguramiento y cotización de aquellos grupos de trabajadores que por sus actividades profesionales, la naturaleza de su trabajo, sus especiales condiciones de tiempo y lugar o por la índole de sus procesos productivos, no se adecuen a los requisitos generales del régimen obligatorio de esta Ley, a fin de hacerlos equitativos, respetando los elementos de sujeto, objeto, base, cuota, primas de financiamiento y época de pago de las cuotas, conforme a lo establecido en la presente Ley;\nXVI. Expedir bases para extender, hasta los veinticinco años de edad, los derechos a las prestaciones en especie del seguro de enfermedades y maternidad, que se otorgarán dentro del territorio nacional, a los hijos de trabajadores mexicanos asegurados que laboren en el extranjero y que se encuentren estudiando fuera del país en planteles educativos equiparables a los del sistema educativo nacional, y\nXVII. Las demás que señalen esta Ley y sus reglamentos.\nXVIII. (Se deroga).\nXIX. (Se deroga).\nCAPITULO IV\nDE LA COMISION DE VIGILANCIA"
+   }
+  },
+  "esperado": {
+   "1f4b0b54-9d84-07c4-b0c8-99134208d2b9": [
+    "verificada",
+    "ley"
+   ],
+   "17994ae4-2563-63d8-33c7-874c6a0cc265": [
+    "verificada",
+    "ley"
+   ]
+  }
+ },
+ {
+  "nombre": "grupo_7_y_146",
+  "texto": "**Educación equitativa e inclusiva.** La Ley General de Educación, artículo 7, fracción II, dispone que la educación debe eliminar toda forma de discriminación y las barreras al aprendizaje y la participación. Su fracción IV, inciso b, establece que no podrá condicionarse la aplicación de evaluaciones o exámenes, ni afectarse en cualquier sentido la igualdad en el trato a los educandos. Por el artículo 146 de esa ley, estas disposiciones alcanzan a los particulares con reconocimiento de validez oficial. [Doc ID: 8d399bb9-3e91-3b29-fc5f-ca34e53f4f23] [Doc ID: b05e6296-117d-b62e-d6b2-12b321f14751]",
+  "docs": {
+   "8d399bb9-3e91-3b29-fc5f-ca34e53f4f23": {
+    "silo": "leyes_federales",
+    "origen": "Ley General de Educación",
+    "ref": "Artículo 7.",
+    "texto": "[Ley General de Educación | Capítulo II\n\nDel ejercicio del derecho a la educación | Del ejercicio del derecho a la educación]\nArtículo 7. Corresponde al Estado la rectoría de la educación; la impartida por éste, además de obligatoria, será:\nI. Universal, al ser un derecho humano que corresponde a todas las personas por igual, por lo que:\na) Extenderá sus beneficios sin discriminación alguna, de conformidad con lo dispuesto en el artículo 1o. de la Constitución Política de los Estados Unidos Mexicanos, y\nb) Tendrá especial énfasis en el estudio de la realidad y las culturas nacionales;\nII. Inclusiva, eliminando toda forma de discriminación y exclusión, así como las demás condiciones estructurales que se convierten en barreras al aprendizaje y la participación, por lo que:\na) Atenderá las capacidades, circunstancias, necesidades, estilos y ritmos de aprendizaje de los educandos;\nb) Eliminará las distintas barreras al aprendizaje y a la participación que enfrentan cada uno de los educandos, para lo cual las autoridades educativas, en el ámbito de su competencia, adoptarán medidas en favor de la accesibilidad y los ajustes razonables;\nc) Proveerá de los recursos técnicos-pedagógicos y materiales necesarios para los servicios educativos, y\nd) Establecerá la educación especial disponible para todos los tipos, niveles, modalidades y opciones educativas, la cual se proporcionará en condiciones necesarias, a partir de la decisión y previa valoración por parte de los educandos, madres y padres de familia o tutores, personal docente y, en su caso, por una condición de salud;\nIII. Pública, al ser impartida y administrada por el Estado, por lo que:\na) Asegurará que el proceso educativo responda al interés social y a las finalidades de orden público para el beneficio de la Nación, y\nb) Vigilará que, la educación impartida por particulares, cumpla con las normas de orden público que rigen al proceso educativo y al Sistema Educativo Nacional que se determinen en esta Ley y demás disposiciones aplicables;\nIV. Gratuita, al ser un servicio público garantizado por el Estado, por lo que:\na) Se prohíbe el pago de cualquier contraprestación que impida o condicione la prestación de este servicio en la educación que imparta el Estado;\nb) No se podrá condicionar la inscripción, el acceso a los planteles, la aplicación de evaluaciones o exámenes, la entrega de documentación a los educandos al pago de contraprestación alguna, ni afectar en cualquier sentido la igualdad en el trato a los educandos, y\nc) Las donaciones o aportaciones voluntarias destinadas a dicha educación en ningún caso se entenderán como contraprestación del servicio educativo. Las autoridades educativas, en el ámbito de su competencia, definirán los mecanismos para su regulación, destino, aplicación, transparencia y vigilancia, además tendrán la facultad de apoyarse en instituciones que se determinen para tal fin, y\nV. Laica, al mantenerse por completo ajena a cualquier doctrina religiosa.\nLa educación impartida por los particulares con autorización o con reconocimiento de validez oficial de estudios, se sujetará a lo previsto en la fracción VI del artículo 3o. de la Constitución Política de los Estados Unidos Mexicanos y al Título Décimo Primero de esta Ley.\nCapítulo III\nDe la equidad y la excelencia educativa"
+   },
+   "b05e6296-117d-b62e-d6b2-12b321f14751": {
+    "silo": "leyes_federales",
+    "origen": "Ley General de Educación",
+    "ref": "Artículo 146.",
+    "texto": "[Ley General de Educación | Título D | Capítulo I\n\nDisposiciones generales | Disposiciones generales]\nArtículo 146. Los particulares podrán impartir educación considerada como servicio público en términos de esta Ley, en todos sus tipos y modalidades, con la autorización o reconocimiento de validez oficial de estudios que otorgue el Estado, en los términos dispuestos por el artículo 3o. de la Constitución Política de los Estados Unidos Mexicanos, esta Ley y demás disposiciones jurídicas aplicables.\nPor lo que concierne a la educación inicial, preescolar, la primaria, la secundaria, la normal y demás para la formación de maestros de educación básica, deberán obtener previamente, en cada caso, la autorización expresa del Estado, tratándose de estudios distintos de los antes mencionados podrán obtener el reconocimiento de validez oficial de estudios.\nLa autorización y el reconocimiento serán específicos para cada plan y programas de estudio; por lo que hace a educación básica y media superior, surtirá efectos a partir de su otorgamiento por parte de la autoridad correspondiente. Para impartir nuevos estudios se requerirá, según el caso, la autorización o el reconocimiento respectivos. En el tipo de educación superior, se estará a lo dispuesto en la Ley General de Educación Superior.\nLa autorización y el reconocimiento incorporan a las instituciones que los obtengan, respecto de los estudios a que la propia autorización o dicho reconocimiento se refieren, al Sistema Educativo Nacional.\nEn ningún caso, con motivo del cobro de colegiaturas o cualquier otra contraprestación, derivada de la educación que se imparta en términos de este artículo, se realizarán acciones que atenten contra la dignidad y los derechos de los educandos, de manera especial de las niñas y niños, incluyendo la retención de documentos personales y académicos.\nLa adquisición de uniformes y materiales educativos, así como de actividades extraescolares, no podrá condicionar la prestación del servicio público referido en esta Ley."
+   }
+  },
+  "esperado": {
+   "8d399bb9-3e91-3b29-fc5f-ca34e53f4f23": [
+    "verificada",
+    "articulo"
+   ],
+   "b05e6296-117d-b62e-d6b2-12b321f14751": [
+    "verificada",
+    "articulo"
+   ]
+  }
+ }
+]
