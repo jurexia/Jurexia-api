@@ -583,7 +583,20 @@ ok(".venv/bin" in p["EnvironmentVariables"]["PATH"] and "/usr/bin" in p["Environ
    and not p.get("RunAtLoad") and "StandardOutPath" not in p and "StandardErrorPath" not in p,
    "un PATH con git y el .venv, no corre al cargarse y el registro lo abre el lanzador (sin StandardOutPath: "
    "launchd no arranca si falta la carpeta)")
-LANZADOR = p["ProgramArguments"][2] if p["ProgramArguments"][:2] == ["/bin/zsh", "-c"] else ""
+PA = p["ProgramArguments"]
+# launchd arranca el Python del .venv (que tiene el permiso de macOS para entrar a ~/Documents) y éste corre el
+# lanzador de zsh, que va como argumento aparte. Con /bin/zsh delante falló cada domingo del 27-sep al 13-dic.
+ENVOLTURA = PA[3] if len(PA) == 5 and PA[1:3] == ["-I", "-c"] else ""
+LANZADOR = PA[4] if ENVOLTURA else ""
+ok(PA[0].endswith("/jurexia-api-git/.venv/bin/python") and ENVOLTURA
+   and 'subprocess.call(["/bin/zsh", "-c", sys.argv[1], "lanzador", *sys.argv[2:]])' in ENVOLTURA
+   and "Operation not permitted" in PL.read_text(encoding="utf-8"),
+   "launchd arranca el Python del .venv y no /bin/zsh (la privacidad de macOS no deja entrar a ~/Documents a un "
+   "zsh lanzado por launchd); el Python sólo corre el lanzador y devuelve su código")
+_env = subprocess.run([sys.executable, "-I", "-c", ENVOLTURA, 'echo "uno=$1 dos=$2"; exit 7', "a b", "c"],
+                      capture_output=True, text=True, timeout=30) if ENVOLTURA else None
+ok(_env is not None and _env.returncode == 7 and _env.stdout.strip() == "uno=a b dos=c",
+   "la envoltura de Python pasa los argumentos al lanzador tal cual y devuelve su código de salida")
 ok(LANZADOR and subprocess.run(["zsh", "-n", "-c", LANZADOR]).returncode == 0
    and "show origin/main:scripts/vigencia_semanal.sh" in LANZADOR
    and "wt-vigencia-semanal/scripts" not in LANZADOR and "osascript" in LANZADOR,

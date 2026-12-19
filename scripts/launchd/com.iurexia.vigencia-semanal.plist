@@ -45,6 +45,19 @@
     (Quedan el worktree dedicado y la caché del SJF. Para borrar también el
     worktree: git -C $HOME/Documents/IUREXIA-MAC/jurexia-api-git worktree remove -f $HOME/Documents/IUREXIA-MAC/wt-vigencia-semanal)
 
+  EL PYTHON DELANTE (19-dic-2026). Del 27-sep al 13-dic no corrió ni un
+  domingo: cada vez salía «fatal: Unable to read current working directory:
+  Operation not permitted». La privacidad de macOS («Archivos y carpetas») no
+  deja entrar a ~/Documents a un /bin/zsh lanzado por launchd, y el repo vive
+  ahí; desde la terminal sí funcionaba porque la terminal tiene ese permiso.
+  El Python del .venv sí lo tiene (con él corre el vigía del acervo) y lo
+  heredan sus hijos. Por eso launchd arranca ese Python, que sólo ejecuta el
+  lanzador de zsh (el siguiente argumento, tal cual) y devuelve su código.
+  Comprobado con dos trabajos de launchd de prueba: zsh solo, «Operation not
+  permitted»; Python y zsh debajo, git y ls entran. Si uv cambia de versión el
+  Python y el permiso no lo sigue, el registro volverá a decir «Operation not
+  permitted»: se concede en Ajustes, Privacidad, Archivos y carpetas.
+
   REGISTRO:    ~/Library/Logs/iurexia/vigencia-semanal.log (línea «RESUMEN · …»;
                los fallos del lanzador, «✗ lanzador: …»)
 -->
@@ -55,8 +68,10 @@
 
 	<key>ProgramArguments</key>
 	<array>
-		<string>/bin/zsh</string>
+		<string>/Users/josedavidalcantarmendoza/Documents/IUREXIA-MAC/jurexia-api-git/.venv/bin/python</string>
+		<string>-I</string>
 		<string>-c</string>
+		<string>import subprocess, sys; sys.exit(subprocess.call(["/bin/zsh", "-c", sys.argv[1], "lanzador", *sys.argv[2:]]))</string>
 		<string><![CDATA[
 # El lanzador. Las VIGENCIA_* sólo las cambian las pruebas; launchd no las pone.
 R=${VIGENCIA_REPO:-${VIGENCIA_MAC:-/Users/josedavidalcantarmendoza/Documents/IUREXIA-MAC}/jurexia-api-git}
