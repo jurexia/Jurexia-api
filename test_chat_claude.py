@@ -203,8 +203,10 @@ _con(_Cliente([]))
 cc._correos_cache.clear()
 os.environ.pop("CHAT_CLAUDE", None)
 os.environ.pop("CHAT_CLAUDE_CORREOS", None)
-ok(asyncio.run(cc.corresponde("pro", "u-otro")) and asyncio.run(cc.corresponde("buscar", "u-admin")),
-   "por omisión (on, de vuelta el 16-dic): todos")
+ok(not asyncio.run(cc.corresponde("pro", "u-otro")) and not asyncio.run(cc.corresponde("buscar", "u-admin")),
+   "por omisión (off desde el 19-dic): nadie, el chat va con luna")
+os.environ["CHAT_CLAUDE"] = "cualquier-cosa"
+ok(not asyncio.run(cc.corresponde("buscar", "u-otro")), "un valor raro cuenta como off")
 os.environ["CHAT_CLAUDE"] = "off"
 ok(not asyncio.run(cc.corresponde("pro", "u-otro")) and not asyncio.run(cc.corresponde("buscar", "u-admin")),
    "off: nadie")

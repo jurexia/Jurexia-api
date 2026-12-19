@@ -29,16 +29,19 @@ trata como el de cualquier motor (el aviso de respuesta truncada).
     consulta va a luna.
 
 INTERRUPTOR: CHAT_CLAUDE en Render.
-  · "on" (por omisión; volvió el 16-dic-2026 a pedido de David): todos. Sin
-    saldo, el chat sigue con luna hasta la renovación. Estuvo apagado del 15 al
-    16-dic para guardar el crédito a los documentos, pero en el banco a ciegas
-    del 16-dic ni Haiku ni Sonnet sirvieron allí (contaban lo que no tenían), y
-    el crédito vuelve al chat. Rinde poco: el chat le manda una mediana de 125K
-    tokens y por encima de 100K Haiku cobra 5×, así que cada dólar de crédito
-    ahorra unos 24 centavos de luna.
+  · "off" (por omisión desde el 19-dic-2026, con el sí de David): nadie; el chat
+    va con luna. Medido en respuestas_chat, sólo el texto visible: con Haiku, el
+    6.0% de las respuestas decía que el texto «no está en el material / en el
+    contexto» (316 de 5,269: 18–26 nov y 15–19 dic); con luna, el 0.8% (48 de
+    6,325: 27-nov a 14-dic). En los mismos días, 5.8% contra 1.3%. Ese
+    «transcríbalo usted» es lo que más enoja al abogado, y casi siempre el texto
+    sí estaba. Además rinde poco: el chat le manda una mediana de 125K tokens y
+    por encima de 100K Haiku cobra 5×, así que cada dólar de crédito ahorra unos
+    24 centavos de luna.
+  · "on": todos (del 18-nov al 15-dic y del 16 al 19-dic-2026). Sin saldo, el
+    chat sigue con luna hasta la renovación.
   · "prueba": sólo los correos de CHAT_CLAUDE_CORREOS, o los administradores
     si está vacía.
-  · "off": nadie (el valor por omisión del 15 al 16-dic-2026).
 
 Razonamiento ENCENDIDO con esfuerzo BAJO en las tres rutas (decisión de David,
 18-nov-2026): sin razonar, Haiku dio el pagaré a diez años y contestó una
@@ -101,8 +104,8 @@ def configurar(supabase_admin, correos_admin) -> None:
 
 
 def _modo() -> str:
-    m = os.getenv("CHAT_CLAUDE", "on").strip().lower()
-    return m if m in ("on", "off", "prueba") else "on"
+    m = os.getenv("CHAT_CLAUDE", "off").strip().lower()
+    return m if m in ("on", "off", "prueba") else "off"
 
 
 def razona() -> bool:
